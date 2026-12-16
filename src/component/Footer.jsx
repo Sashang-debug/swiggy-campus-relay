@@ -1,65 +1,74 @@
-import {FaFacebook,FaInstagram,FaTwitter,FaLinkedin,} from "react-icons/fa";
-import logo from "../../Utils/swiggy.png";
+import React from "react";
+import { FaFacebook, FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
+
+const swiggyLogoUrl = new URL("../../Utils/swiggy.png", import.meta.url).href;
 
 export default function Footer() {
+  const scrollToCities = () => {
+    const el = document.getElementById("cities-section");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="bg-[#f0f0f5] py-16 mt-15">
-      <div className="w-[80%] mx-auto flex justify-between">
+    <footer className="bg-[#f0f0f5] py-14 mt-14 border-t border-slate-200">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
         <div>
-          <img
-            src="{logo}"
-            className="w-[160px]"/>
-          <h3 className="mt-2 text-[16px] text-gray-600">
-            © 2025 Swiggy Limited
-          </h3>
+          <img src={swiggyLogoUrl} alt="Swiggy Logo" className="w-36 h-auto object-contain" />
+          <p className="mt-3 text-sm text-slate-600">© 2026 Swiggy Limited</p>
+          <p className="mt-1 text-xs text-slate-500">
+            Swiggy Campus Relay • Food for Thought 2.0 Prototype
+          </p>
         </div>
-        <div className="flex flex-col gap-4">
-          <h2 className="font-bold text-[20px]">Company</h2>
-          <a href="https://careers.swiggy.com/#/">About Us</a>
-          <a href="https://www.swiggy.com/corporate/">Swiggy Corporate</a>
-          <a href="https://careers.swiggy.com/#/">Careers</a>
-          <a href="https://careers.swiggy.com/#/">Team</a>
-          <a href="https://www.swiggy.com/swiggy-super">Swiggy One</a>
-          <a href="https://www.swiggy.com/instamart">Instamart</a>
+
+        <div className="flex flex-col gap-3 text-sm text-slate-600">
+          <h2 className="font-bold text-base text-[#1C1E26]">Company</h2>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/about-us" target="_blank" rel="noreferrer">About Us</a>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/corporate/" target="_blank" rel="noreferrer">Swiggy Corporate</a>
+          <a className="hover:text-[#ff5200]" href="https://careers.swiggy.com/" target="_blank" rel="noreferrer">Careers</a>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/swiggy-super" target="_blank" rel="noreferrer">Swiggy One</a>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/instamart" target="_blank" rel="noreferrer">Instamart</a>
         </div>
-        <div className="flex flex-col gap-4">
-          <h2 className="font-bold text-[20px]">Contact Us</h2>
-          <a href="https://www.swiggy.com/support">Help & Support</a>
-          <a href="https://partner.swiggy.com/food/login">Partner With Us</a>
-          <a href="https://ride.swiggy.com/">Ride With Us</a>
-          <h2 className="font-bold text-[20px] mt-6">Legal</h2>
-          <a href="https://www.swiggy.com/terms-and-conditions">Terms & Conditions</a>
-          <a href="https://www.swiggy.com/cookie-policy">Cookie Policy</a>
-          <a href="https://www.swiggy.com/privacy-policy">Privacy Policy</a>
+
+        <div className="flex flex-col gap-3 text-sm text-slate-600">
+          <h2 className="font-bold text-base text-[#1C1E26]">Contact Us</h2>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/support" target="_blank" rel="noreferrer">Help &amp; Support</a>
+          <a className="hover:text-[#ff5200]" href="https://partner.swiggy.com/food/login" target="_blank" rel="noreferrer">Partner With Us</a>
+          <a className="hover:text-[#ff5200]" href="https://ride.swiggy.com/" target="_blank" rel="noreferrer">Ride With Us</a>
+          <h2 className="font-bold text-base text-[#1C1E26] mt-4">Legal</h2>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/terms-and-conditions" target="_blank" rel="noreferrer">Terms &amp; Conditions</a>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a>
         </div>
-        <div className="flex flex-col gap-4">
-          <h2 className="font-bold text-[20px]">Available In</h2>
-          <a href="https://www.swiggy.com/city/bangalore">Bangalore</a>
-          <a href="https://www.swiggy.com/city/gurgaon">Gurgaon</a>
-          <a href="https://www.swiggy.com/city/hyderabad">Hyderabad</a>
-          <a href="https://www.swiggy.com/city/delhi">Delhi</a>
-          <a href="https://www.swiggy.com/city/mumbai">Mumbai</a>
-          <button className="border border-gray-300 rounded-xl px-4 py-2 text-left">
-            685+ Cities
+
+        <div className="flex flex-col gap-3 text-sm text-slate-600">
+          <h2 className="font-bold text-base text-[#1C1E26]">Available In</h2>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/city/bangalore" target="_blank" rel="noreferrer">Bangalore</a>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/city/gurgaon" target="_blank" rel="noreferrer">Gurgaon</a>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/city/hyderabad" target="_blank" rel="noreferrer">Hyderabad</a>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/city/delhi" target="_blank" rel="noreferrer">Delhi</a>
+          <a className="hover:text-[#ff5200]" href="https://www.swiggy.com/city/mumbai" target="_blank" rel="noreferrer">Mumbai</a>
+          <button
+            type="button"
+            onClick={scrollToCities}
+            className="border border-slate-300 bg-white hover:border-[#ff5200] rounded-xl px-4 py-2 text-left text-xs font-semibold text-[#1C1E26] cursor-pointer transition w-fit"
+          >
+            685+ Cities ↑
           </button>
         </div>
-        <div className="flex flex-col gap-4">
-          <h2 className="font-bold text-[20px]">Life at Swiggy</h2>
-          <a href="https://blog.swiggy.com/">Explore With Swiggy</a>
-          <a href="https://blog.swiggy.com/category/swiggy-restaurant-awards/">Swiggy News</a>
-          <a href="https://blog.swiggy.com/category/snackables/campaigns/">Snackables</a>
-          <h2 className="font-bold text-[20px] mt-6">Social Links</h2>
-          <div className="flex gap-4 text-2xl">
-            <a href="https://www.linkedin.com/company/swiggy-in/"><FaLinkedin /></a>
-            <a href="https://www.instagram.com/swiggyindia/?hl=en"><FaInstagram /></a>
-            <a href="https://www.facebook.com/swiggy.in/"><FaFacebook /></a>
-            <a href="https://x.com/Swiggy"><FaTwitter /></a>
+
+        <div className="flex flex-col gap-3 text-sm text-slate-600">
+          <h2 className="font-bold text-base text-[#1C1E26]">Life at Swiggy</h2>
+          <a className="hover:text-[#ff5200]" href="https://blog.swiggy.com/" target="_blank" rel="noreferrer">Explore With Swiggy</a>
+          <a className="hover:text-[#ff5200]" href="https://blog.swiggy.com/category/swiggy-restaurant-awards/" target="_blank" rel="noreferrer">Swiggy News</a>
+          <a className="hover:text-[#ff5200]" href="https://blog.swiggy.com/category/snackables/campaigns/" target="_blank" rel="noreferrer">Snackables</a>
+          <h2 className="font-bold text-base text-[#1C1E26] mt-4">Social Links</h2>
+          <div className="flex gap-4 text-xl text-slate-700">
+            <a aria-label="LinkedIn" className="hover:text-[#ff5200]" href="https://www.linkedin.com/company/swiggy-in/" target="_blank" rel="noreferrer"><FaLinkedin /></a>
+            <a aria-label="Instagram" className="hover:text-[#ff5200]" href="https://www.instagram.com/swiggyindia/?hl=en" target="_blank" rel="noreferrer"><FaInstagram /></a>
+            <a aria-label="Facebook" className="hover:text-[#ff5200]" href="https://www.facebook.com/swiggy.in/" target="_blank" rel="noreferrer"><FaFacebook /></a>
+            <a aria-label="X" className="hover:text-[#ff5200]" href="https://x.com/Swiggy" target="_blank" rel="noreferrer"><FaTwitter /></a>
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
-
-
-

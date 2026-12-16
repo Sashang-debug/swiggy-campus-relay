@@ -7,6 +7,7 @@
   "scripts": {
     "start": "parcel index.html",
     "build": "parcel build index.html",
+    "mcp": "node server/mcp-proxy.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

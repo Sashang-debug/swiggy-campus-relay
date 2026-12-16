@@ -1,11 +1,24 @@
 @import "tailwindcss";
-   
 
-.header{
-    background-color: #ff5200;
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #FAF8F5;
+    color: #1C1E26;
+  }
 }
 
-.header-logo img{
-    border-style: none;
+@keyframes walkPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.45;
+  }
+}
 
+.animate-walk-pulse {
+  animation: walkPulse 1.8s ease-in-out infinite;
 }
