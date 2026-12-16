@@ -155,8 +155,8 @@ export default function CampusFoodHub() {
                     <FiShield className="w-3 h-3" />
                     Relay Ready (+₹15)
                   </span>
-                  <span className="text-xs font-bold text-[#ff5200] group-hover:underline">
-                    View Menu →
+                  <span className="text-xs font-bold text-[#ff5200] group-hover:underline whitespace-nowrap">
+                    View Menu
                   </span>
                 </div>
               </div>
@@ -276,9 +276,9 @@ export default function CampusFoodHub() {
                     setActiveRestaurant(null);
                     setIsCartOpen(true);
                   }}
-                  className="bg-[#ff5200] hover:bg-[#e54900] text-white font-bold text-sm px-6 py-3 rounded-xl cursor-pointer transition"
+                  className="bg-[#ff5200] hover:bg-[#e54900] text-white font-bold text-sm px-6 py-3 rounded-xl cursor-pointer transition whitespace-nowrap inline-flex items-center justify-center"
                 >
-                  Proceed to Relay Checkout →
+                  Proceed to Relay Checkout
                 </button>
               </div>
             )}

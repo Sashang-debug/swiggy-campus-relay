@@ -1,5 +1,5 @@
 import React from "react";
-import { FiArrowRight, FiClock } from "react-icons/fi";
+import { FiClock } from "react-icons/fi";
 import { useCampusRelay } from "../context/CampusRelayContext";
 
 export default function TrackOrderBar() {
@@ -67,9 +67,8 @@ export default function TrackOrderBar() {
           </div>
         </div>
 
-        <span className="shrink-0 bg-[#ff5200] group-hover:bg-[#e54900] text-white text-xs font-bold px-3 py-1.5 rounded-xl inline-flex items-center gap-1">
+        <span className="shrink-0 whitespace-nowrap bg-[#ff5200] group-hover:bg-[#e54900] text-white text-xs font-bold px-3.5 py-2 rounded-xl inline-flex items-center justify-center">
           Track Order
-          <FiArrowRight className="w-3.5 h-3.5" />
         </span>
       </button>
     </div>

@@ -4,7 +4,6 @@ import {
   FiLock,
   FiCheckCircle,
   FiCreditCard,
-  FiArrowRight,
   FiKey,
   FiPackage,
   FiTrendingUp,
@@ -95,9 +94,9 @@ export default function StudentRelayDashboard() {
           <button
             type="button"
             onClick={() => setRole("buyer")}
-            className="bg-[#1C1E26] hover:bg-black text-white text-xs font-bold px-4 py-3 rounded-xl cursor-pointer whitespace-nowrap"
+            className="bg-[#1C1E26] hover:bg-black text-white text-xs font-bold px-4 py-3 rounded-xl cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
           >
-            ← Back to Buyer View
+            Back to Buyer View
           </button>
         </div>
       </div>
@@ -305,10 +304,9 @@ export default function StudentRelayDashboard() {
               <button
                 type="button"
                 onClick={() => openDineoutBooking(dineoutRestaurants[0])}
-                className="mt-3.5 w-full bg-white hover:bg-orange-50 text-[#1C1E26] font-extrabold text-xs py-2.5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-1.5 transition"
+                className="mt-3.5 w-full bg-white hover:bg-orange-50 text-[#1C1E26] font-extrabold text-xs py-2.5 px-4 rounded-xl cursor-pointer inline-flex items-center justify-center whitespace-nowrap transition"
               >
                 Redeem ₹{Math.round(walletBalance * 1.5)} via Swiggy Dineout MCP
-                <FiArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

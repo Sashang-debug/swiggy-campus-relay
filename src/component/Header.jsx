@@ -221,8 +221,8 @@ export default function Header() {
                     Room-Door Relay (+₹15) • 2-OTP Verified
                   </p>
                 </div>
-                <span className="bg-[#ff5200] text-white text-xs font-bold px-3.5 py-2 rounded-xl group-hover:translate-x-0.5 transition">
-                  Order Now →
+                <span className="shrink-0 whitespace-nowrap inline-flex items-center justify-center bg-[#ff5200] text-white text-xs font-bold px-4 py-2.5 rounded-xl group-hover:bg-[#e54900] transition">
+                  Order Now
                 </span>
               </button>
 
@@ -239,11 +239,13 @@ export default function Header() {
                     Weekend Squad Dineout
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                    Redeem ₹{walletBalance} Wallet as ₹{Math.round(walletBalance * 1.5)} Off
+                    {walletBalance > 0
+                      ? `Redeem ₹${walletBalance} Wallet as ₹${Math.round(walletBalance * 1.5)} Off`
+                      : "Earn ₹15/drop • Redeem at 1.5x on Dineout"}
                   </p>
                 </div>
-                <span className="bg-[#1C1E26] text-white text-xs font-bold px-3.5 py-2 rounded-xl group-hover:translate-x-0.5 transition">
-                  Explore →
+                <span className="shrink-0 whitespace-nowrap inline-flex items-center justify-center bg-[#1C1E26] text-white text-xs font-bold px-4 py-2.5 rounded-xl group-hover:bg-black transition">
+                  Explore
                 </span>
               </button>
             </div>

@@ -10,7 +10,6 @@ import {
   FiMapPin,
   FiRefreshCw,
   FiUserCheck,
-  FiArrowRight,
   FiSend,
   FiTruck,
   FiAlertCircle,
@@ -497,16 +496,16 @@ export default function OrderTrackingPage() {
                 <button
                   type="button"
                   onClick={() => verifyGateOtp(activeOrder.id, activeOrder.gateOtp)}
-                  className="bg-[#1C1E26] hover:bg-black text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer"
+                  className="bg-[#1C1E26] hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
                 >
-                  Simulate OTP 1 at Gate ({activeOrder.gateOtp}) →
+                  Simulate OTP 1 at Gate ({activeOrder.gateOtp})
                 </button>
                 <button
                   type="button"
                   onClick={() => setActivePage("relay")}
-                  className="bg-white hover:bg-orange-50 text-[#ff5200] border border-[#ff5200]/40 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer inline-flex items-center gap-1"
+                  className="bg-white hover:bg-orange-50 text-[#ff5200] border border-[#ff5200]/40 text-xs font-bold px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
                 >
-                  Open Student Relay View <FiArrowRight className="w-3.5 h-3.5" />
+                  Open Student Relay View
                 </button>
               </>
             )}
@@ -515,16 +514,16 @@ export default function OrderTrackingPage() {
                 <button
                   type="button"
                   onClick={() => verifyRoomOtp(activeOrder.id, activeOrder.roomOtp)}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
                 >
-                  Simulate OTP 2 at Room Door ({activeOrder.roomOtp}) →
+                  Simulate OTP 2 at Room Door ({activeOrder.roomOtp})
                 </button>
                 <button
                   type="button"
                   onClick={() => setActivePage("relay")}
-                  className="bg-white hover:bg-orange-50 text-[#ff5200] border border-[#ff5200]/40 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer inline-flex items-center gap-1"
+                  className="bg-white hover:bg-orange-50 text-[#ff5200] border border-[#ff5200]/40 text-xs font-bold px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
                 >
-                  Open Student Relay View <FiArrowRight className="w-3.5 h-3.5" />
+                  Open Student Relay View
                 </button>
               </>
             )}

@@ -49,9 +49,9 @@ export default function Footer() {
           <button
             type="button"
             onClick={scrollToCities}
-            className="border border-slate-300 bg-white hover:border-[#ff5200] rounded-xl px-4 py-2 text-left text-xs font-semibold text-[#1C1E26] cursor-pointer transition w-fit"
+            className="border border-slate-300 bg-white hover:border-[#ff5200] rounded-xl px-4 py-2 text-center text-xs font-semibold text-[#1C1E26] cursor-pointer transition w-fit whitespace-nowrap"
           >
-            685+ Cities ↑
+            685+ Cities
           </button>
         </div>
 
