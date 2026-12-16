@@ -16,8 +16,12 @@ import {
 const CampusRelayContext = createContext(null);
 
 export function CampusRelayProvider({ children }) {
-  // Demo Role Switcher: 'buyer' | 'relay'
-  const [role, setRole] = useState("buyer");
+  // Navigation: 'home' | 'track' | 'relay'
+  const [activePage, setActivePage] = useState("home");
+  const role = activePage === "relay" ? "relay" : "buyer";
+  const setRole = useCallback((nextRole) => {
+    setActivePage(nextRole === "relay" ? "relay" : "home");
+  }, []);
 
   // Buyer's hostel & gender zone
   const [hostelProfile, setHostelProfile] = useState(HOSTEL_PROFILES[0]);
@@ -210,6 +214,7 @@ export function CampusRelayProvider({ children }) {
     setUseFoodWallet(false);
     setIsCartOpen(false);
     setActiveRestaurant(null);
+    setActivePage("track");
   }, [
     cart,
     foodWalletDiscount,
@@ -381,6 +386,8 @@ export function CampusRelayProvider({ children }) {
   );
 
   const value = {
+    activePage,
+    setActivePage,
     role,
     setRole,
     hostelProfile,

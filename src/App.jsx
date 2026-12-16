@@ -2,7 +2,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { CampusRelayProvider, useCampusRelay } from "./context/CampusRelayContext";
 import Header from "./component/Header";
-import LiveOrderTracker from "./component/LiveOrderTracker";
+import TrackOrderBar from "./component/TrackOrderBar";
+import OrderTrackingPage from "./component/OrderTrackingPage";
 import CampusFoodHub from "./component/CampusFoodHub";
 import StudentRelayDashboard from "./component/StudentRelayDashboard";
 import FoodOption from "./component/FoodOption";
@@ -16,17 +17,18 @@ import Footer from "./component/Footer";
 import McpTracePill from "./component/McpTracePill";
 
 function AppShell() {
-  const { role } = useCampusRelay();
+  const { activePage } = useCampusRelay();
 
   return (
     <div className="min-h-screen bg-[#FAF8F5]">
       <Header />
 
-      {role === "relay" ? (
+      {activePage === "relay" ? (
         <StudentRelayDashboard />
+      ) : activePage === "track" ? (
+        <OrderTrackingPage />
       ) : (
         <>
-          <LiveOrderTracker />
           <CampusFoodHub />
           <FoodOption />
           <Dineout />
@@ -37,6 +39,7 @@ function AppShell() {
             <OrderGrocer />
           </div>
           <Footer />
+          <TrackOrderBar />
         </>
       )}
 

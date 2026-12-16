@@ -12,6 +12,8 @@ import { useCampusRelay } from "../context/CampusRelayContext";
 
 export default function Header() {
   const {
+    activePage,
+    setActivePage,
     role,
     setRole,
     hostelProfile,
@@ -41,11 +43,18 @@ export default function Header() {
       {/* Top Sticky-Style Navigation */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4 relative z-10">
         <div className="flex items-center gap-3">
-          <img
-            className="w-36 h-10 object-contain"
-            src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/static-assets/images/swiggy_logo_white.png"
-            alt="Swiggy logo"
-          />
+          <button
+            type="button"
+            onClick={() => setActivePage("home")}
+            className="cursor-pointer focus:outline-none"
+            aria-label="Go to Swiggy Home"
+          >
+            <img
+              className="w-36 h-10 object-contain"
+              src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/static-assets/images/swiggy_logo_white.png"
+              alt="Swiggy logo"
+            />
+          </button>
           <span className="hidden sm:inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
             <FiShield className="w-3.5 h-3.5" />
             Campus Relay
@@ -99,7 +108,18 @@ export default function Header() {
             </span>
           </button>
 
-          {role === "buyer" && (
+          {activeOrder && activePage !== "track" && (
+            <button
+              type="button"
+              onClick={() => setActivePage("track")}
+              className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.2)]"
+            >
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+              <span>Track Order</span>
+            </button>
+          )}
+
+          {activePage === "home" && (
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
@@ -117,8 +137,8 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Buyer Hero (Compact & Crisp — hidden in Student Relay Mode so Relay Dashboard takes center stage) */}
-      {role === "buyer" && (
+      {/* Buyer Hero (Only shown on Home page — hidden on Track Order & Student Relay pages) */}
+      {activePage === "home" && (
         <>
           <div className="pt-8 pb-6 relative">
             <img
