@@ -16,12 +16,15 @@ import {
 const CampusRelayContext = createContext(null);
 
 export function CampusRelayProvider({ children }) {
-  // Navigation: 'home' | 'track' | 'relay'
+  // Navigation: 'home' | 'track' | 'relay' | 'wallet'
   const [activePage, setActivePage] = useState("home");
   const role = activePage === "relay" ? "relay" : "buyer";
   const setRole = useCallback((nextRole) => {
     setActivePage(nextRole === "relay" ? "relay" : "home");
   }, []);
+
+  // Track successful deliveries completed in this session
+  const [sessionDeliveredCount, setSessionDeliveredCount] = useState(0);
 
   // Buyer's hostel & gender zone
   const [hostelProfile, setHostelProfile] = useState(HOSTEL_PROFILES[0]);
@@ -208,6 +211,27 @@ export function CampusRelayProvider({ children }) {
     };
 
     setActiveOrder(newOrder);
+    if (relayEnabled) {
+      setRelayOrders((orders) => [
+        {
+          id: orderId,
+          buyerName: "You (Live Order)",
+          restaurant: restName,
+          itemsSummary,
+          hostel: hostelProfile.hostel,
+          room: hostelProfile.room,
+          zone: hostelProfile.zone,
+          riderName: "Suresh Kumar",
+          gateOtp,
+          roomOtp,
+          payout: 15,
+          status: "awaiting",
+          riderEtaMins: 4,
+          isLiveBuyerOrder: true,
+        },
+        ...orders,
+      ]);
+    }
     setCart([]);
     setAppliedCoupon(null);
     setCouponSavings(0);
@@ -224,14 +248,27 @@ export function CampusRelayProvider({ children }) {
     matchedZoneRelay,
   ]);
 
+  // Relay Action: Pick an awaiting order -> Reveals Gate OTP 1 & syncs Buyer View
+  const pickRelayOrder = useCallback((orderId) => {
+    setRelayOrders((prev) =>
+      prev.map((o) => (o.id === orderId ? { ...o, status: "matched_gate" } : o))
+    );
+    setActiveOrder((prev) =>
+      prev && prev.id === orderId ? { ...prev, status: "matched_gate" } : prev
+    );
+  }, []);
+
   // Buyer/Demo Action: Match Relay (5-min pre-arrival)
   const confirmRelayMatch = useCallback(() => {
     setActiveOrder((prev) => {
       if (!prev) return prev;
       const updated = { ...prev, status: "matched_gate" };
-      // Also inject into Student Relay Dashboard batch list if not already present
       setRelayOrders((orders) => {
-        if (orders.some((o) => o.id === prev.id)) return orders;
+        if (orders.some((o) => o.id === prev.id)) {
+          return orders.map((o) =>
+            o.id === prev.id ? { ...o, status: "matched_gate" } : o
+          );
+        }
         return [
           {
             id: prev.id,
@@ -317,6 +354,7 @@ export function CampusRelayProvider({ children }) {
     });
 
     if (ok) {
+      setSessionDeliveredCount((c) => c + 1);
       setWalletBalance((w) => w + 15);
       setWalletHistory((prev) => [
         {
@@ -426,8 +464,10 @@ export function CampusRelayProvider({ children }) {
     confirmRelayMatch,
     triggerAutoFallback,
     relayOrders,
+    pickRelayOrder,
     verifyGateOtp,
     verifyRoomOtp,
+    sessionDeliveredCount,
     walletBalance,
     walletHistory,
     dineoutModalRest,

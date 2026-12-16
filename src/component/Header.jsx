@@ -95,13 +95,19 @@ export default function Header() {
         <div className="flex items-center gap-3 text-sm font-semibold text-white">
           <button
             type="button"
-            onClick={() => {
-              if (role === "buyer") scrollToSection("dineout-section");
-            }}
-            className="flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap"
-            title="1:1 on Swiggy Food or 1.5x on Swiggy Dineout"
+            onClick={() => setActivePage("wallet")}
+            className={`flex items-center gap-2 border px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap ${
+              activePage === "wallet"
+                ? "bg-white text-[#1C1E26] border-white"
+                : "bg-white/15 hover:bg-white/25 border-white/25 text-white"
+            }`}
+            title="Open Swiggy Campus Wallet (1:1 Food or 1.5x Dineout)"
           >
-            <FiCreditCard className="w-4 h-4 text-amber-200" />
+            <FiCreditCard
+              className={`w-4 h-4 ${
+                activePage === "wallet" ? "text-[#ff5200]" : "text-amber-200"
+              }`}
+            />
             <span>₹{walletBalance}</span>
             <span className="hidden md:inline text-[11px] bg-amber-300 text-[#1C1E26] font-bold px-2 py-0.5 rounded-full">
               1.5x Dineout = ₹{Math.round(walletBalance * 1.5)}

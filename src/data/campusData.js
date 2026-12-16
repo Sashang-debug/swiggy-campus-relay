@@ -259,8 +259,8 @@ export const INITIAL_RELAY_BATCH_ORDERS = [
     gateOtp: "6194",
     roomOtp: "3512",
     payout: 15,
-    status: "matched_gate", // awaiting OTP 1 at gate
-    riderEtaMins: 1,
+    status: "awaiting", // waiting for a Student Relay to click Pick Order
+    riderEtaMins: 3,
   },
   {
     id: "ORD-8842",
@@ -274,8 +274,8 @@ export const INITIAL_RELAY_BATCH_ORDERS = [
     gateOtp: "5028",
     roomOtp: "7740",
     payout: 15,
-    status: "matched_gate",
-    riderEtaMins: 2,
+    status: "awaiting",
+    riderEtaMins: 4,
   },
   {
     id: "ORD-8845",
@@ -289,8 +289,8 @@ export const INITIAL_RELAY_BATCH_ORDERS = [
     gateOtp: "8410",
     roomOtp: "2945",
     payout: 15,
-    status: "matched_gate",
-    riderEtaMins: 2,
+    status: "awaiting",
+    riderEtaMins: 3,
   },
 ];
 

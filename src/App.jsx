@@ -6,6 +6,7 @@ import TrackOrderBar from "./component/TrackOrderBar";
 import OrderTrackingPage from "./component/OrderTrackingPage";
 import CampusFoodHub from "./component/CampusFoodHub";
 import StudentRelayDashboard from "./component/StudentRelayDashboard";
+import WalletPage from "./component/WalletPage";
 import FoodOption from "./component/FoodOption";
 import Grocery from "./component/Grocery";
 import Dineout from "./component/Dineout";
@@ -27,6 +28,8 @@ function AppShell() {
         <StudentRelayDashboard />
       ) : activePage === "track" ? (
         <OrderTrackingPage />
+      ) : activePage === "wallet" ? (
+        <WalletPage />
       ) : (
         <>
           <CampusFoodHub />
