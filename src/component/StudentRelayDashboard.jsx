@@ -25,7 +25,6 @@ export default function StudentRelayDashboard() {
   const [filterTab, setFilterTab] = useState("all");
 
   const allowedOrders = relayOrders.filter((o) => o.zone === hostelProfile.zone);
-  const blockedOrders = relayOrders.filter((o) => o.zone !== hostelProfile.zone);
 
   const awaitingOrders = allowedOrders.filter((o) => o.status === "awaiting");
   const activeOrders = allowedOrders.filter(
@@ -103,7 +102,7 @@ export default function StudentRelayDashboard() {
             </p>
           </div>
           <div className="px-4 py-1">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 whitespace-nowrap">
               In Progress
             </p>
             <p className="text-base font-extrabold text-[#1C1E26] whitespace-nowrap">
@@ -338,25 +337,6 @@ export default function StudentRelayDashboard() {
             })
           )}
         </div>
-
-        {/* Quiet Same-Gender Zone Footer Strip */}
-        {blockedOrders.length > 0 && (
-          <div className="px-6 py-3.5 bg-[#FAF8F5] border-t border-stone-200/70 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500">
-            <span className="inline-flex items-center gap-2">
-              <FiLock className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-              <span>
-                <strong className="font-semibold text-stone-700">
-                  {blockedOrders.length}{" "}
-                  {blockedOrders[0].zone === "girls" ? "Girls' Zone" : "Boys' Zone"} order
-                </strong>{" "}
-                ({blockedOrders[0].hostel}) hidden automatically by same-gender zone lock.
-              </span>
-            </span>
-            <span className="text-[11px] font-bold text-stone-600 bg-white border border-stone-200 px-2.5 py-0.5 rounded-full whitespace-nowrap">
-              Zone Protected
-            </span>
-          </div>
-        )}
       </section>
     </main>
   );
