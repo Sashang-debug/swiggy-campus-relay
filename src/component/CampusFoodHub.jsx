@@ -13,7 +13,6 @@ import {
 } from "react-icons/fi";
 import { CAMPUS_RESTAURANTS, CAMPUS_COUPONS, INSTAMART_ADDONS } from "../data/campusData";
 import { useCampusRelay } from "../context/CampusRelayContext";
-import CampusAiConcierge from "./CampusAiConcierge";
 
 const CATEGORIES = ["All", "Biryani", "Rolls", "Pizzas", "Burgers"];
 
@@ -25,6 +24,9 @@ export default function CampusFoodHub() {
     selectedCategory,
     setSelectedCategory,
     searchFood,
+    aiResult,
+    setAiResult,
+    applyAiBundle,
     activeRestaurant,
     setActiveRestaurant,
     openRestaurantMenu,
@@ -114,8 +116,57 @@ export default function CampusFoodHub() {
         </div>
       </div>
 
-      {/* Ask Swiggy Campus AI — Multi-Tool MCP Agent */}
-      <CampusAiConcierge />
+      {/* Compact AI Result Card (Only appears when user triggers Ask AI in Hero Search) */}
+      {aiResult && (
+        <div className="mb-7 rounded-3xl border border-transparent [background:linear-gradient(#ffffff,#ffffff)_padding-box,linear-gradient(135deg,rgba(255,82,0,0.36),rgba(255,168,107,0.2),rgba(0,0,0,0.06))_border-box] shadow-[0px_0px_0px_1px_rgba(0,0,0,0.04),0px_6px_16px_-4px_rgba(0,0,0,0.07)] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {aiResult.toolsChained.map((tool) => (
+                <span
+                  key={tool}
+                  className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md"
+                >
+                  <FiCheckCircle className="w-3 h-3 text-emerald-600" />
+                  {tool}
+                </span>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setAiResult(null)}
+              aria-label="Dismiss AI recommendation"
+              className="p-1.5 rounded-full hover:bg-stone-100 text-stone-400 hover:text-stone-600 cursor-pointer"
+            >
+              <FiX className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="bg-[#FFF8F2] border border-[#ff5200]/20 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold text-[#ff5200] uppercase tracking-wider">
+                Swiggy Campus AI Match · {aiResult.restaurant.name}
+              </p>
+              <h4 className="text-base font-extrabold text-[#1C1E26] mt-0.5">
+                {aiResult.item.name} (₹{aiResult.item.price})
+              </h4>
+              <p className="text-xs text-stone-600 mt-1">
+                Auto-applied <strong className="text-[#1C1E26]">{aiResult.couponCode}</strong> (
+                <strong className="text-emerald-700">-₹{aiResult.couponSavings}</strong>) — offsets
+                your <strong>+₹{aiResult.relayFee} Room-Door Relay fee</strong> and saves{" "}
+                <strong className="text-emerald-700">₹{aiResult.netSavingsAfterRelay} net</strong>.
+                Delivered total: <strong className="text-[#1C1E26]">₹{aiResult.finalTotal}</strong>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => applyAiBundle(aiResult)}
+              className="bg-[#1C1E26] hover:bg-black text-white text-xs font-bold px-5 py-3 rounded-xl cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center justify-center transition"
+            >
+              Build Cart &amp; Open Checkout
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Campus Restaurant Grid */}
       {restaurants.length === 0 ? (

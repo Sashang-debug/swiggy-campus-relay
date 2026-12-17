@@ -8,8 +8,9 @@ import {
   FiCreditCard,
   FiChevronDown,
   FiCheck,
+  FiZap,
 } from "react-icons/fi";
-import { HOSTEL_PROFILES } from "../data/campusData";
+import { HOSTEL_PROFILES, CAMPUS_AI_PROMPTS } from "../data/campusData";
 import { useCampusRelay } from "../context/CampusRelayContext";
 
 export default function Header() {
@@ -23,6 +24,8 @@ export default function Header() {
     searchQuery,
     setSearchQuery,
     searchFood,
+    aiLoading,
+    runAiSearch,
     cartItemCount,
     setIsCartOpen,
     walletBalance,
@@ -279,17 +282,45 @@ export default function Header() {
                 )}
               </div>
 
-              <div className="md:col-span-7 relative flex items-center bg-white rounded-2xl px-4 py-3 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)]">
+              {/* Unified Smart Search + Ask Swiggy Campus AI Bar */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runAiSearch(searchQuery);
+                }}
+                className="md:col-span-7 relative flex items-center bg-white rounded-2xl pl-4 pr-2 py-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)]"
+              >
                 <FiSearch className="w-5 h-5 text-slate-400 shrink-0 mr-2.5" />
                 <input
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  onFocus={() => scrollToSection("campus-food-hub")}
-                  className="w-full bg-transparent text-sm sm:text-base text-[#1C1E26] placeholder:text-slate-400 focus:outline-none"
-                  placeholder="Search biryani, wraps, pizza, cold coffee via Swiggy Food MCP..."
+                  className="w-full bg-transparent text-sm text-[#1C1E26] placeholder:text-slate-400 focus:outline-none py-1"
+                  placeholder='Search food or ask AI: "Veg under ₹200 + best coupon"'
                   type="text"
                 />
-              </div>
+                <button
+                  type="submit"
+                  disabled={aiLoading}
+                  className="ml-2 shrink-0 whitespace-nowrap bg-[#ff5200] hover:bg-[#e54900] disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-1.5 transition"
+                >
+                  <FiZap className="w-3.5 h-3.5" />
+                  {aiLoading ? "Finding..." : "Ask AI"}
+                </button>
+              </form>
+            </div>
+
+            {/* Subtle One-Click AI Prompt Chips under Unified Search Bar */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-3">
+              {CAMPUS_AI_PROMPTS.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => runAiSearch(chip)}
+                  className="text-[11px] font-semibold text-white/95 hover:text-white bg-black/15 hover:bg-black/25 border border-white/20 px-3 py-1 rounded-full cursor-pointer transition"
+                >
+                  {chip}
+                </button>
+              ))}
             </div>
 
             {/* Clean Quick Action Cards (replaces external corporate links) */}

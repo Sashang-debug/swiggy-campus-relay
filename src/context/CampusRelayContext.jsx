@@ -9,6 +9,7 @@ import {
   mcpGetRestaurantMenu,
   mcpFetchFoodCoupons,
   mcpApplyFoodCoupon,
+  runCampusAiFoodAgent,
   mcpSearchInstamartAddons,
   mcpAddInstamartAddon,
   mcpSearchDineoutVenues,
@@ -34,9 +35,11 @@ export function CampusRelayProvider({ children }) {
   // Buyer's hostel & gender zone
   const [hostelProfile, setHostelProfile] = useState(HOSTEL_PROFILES[0]);
 
-  // Search & category filter for Campus Food Hub
+  // Search & category filter + integrated Campus AI state
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiResult, setAiResult] = useState(null);
 
   // Selected restaurant drawer & cart
   const [activeRestaurant, setActiveRestaurant] = useState(null);
@@ -177,6 +180,27 @@ export function CampusRelayProvider({ children }) {
     setRelayEnabled(true);
     setIsCartOpen(true);
   }, []);
+
+  const runAiSearch = useCallback(
+    async (customPrompt) => {
+      const q = (customPrompt ?? searchQuery).trim() ||
+        `Veg meal under ₹200 for ${hostelProfile.label} — cover my ₹15 Relay fee`;
+      setSearchQuery(q);
+      setAiLoading(true);
+      try {
+        const res = await runCampusAiFoodAgent(
+          { prompt: q, hostelLabel: hostelProfile.label },
+          pushMcpTrace
+        );
+        setAiResult(res);
+        const el = document.getElementById("campus-food-hub");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } finally {
+        setAiLoading(false);
+      }
+    },
+    [searchQuery, hostelProfile.label, pushMcpTrace]
+  );
 
   const searchDineoutSquad = useCallback(
     async ({ partySize, budgetPerHead }) => {
@@ -538,6 +562,10 @@ export function CampusRelayProvider({ children }) {
     setSearchQuery,
     selectedCategory,
     setSelectedCategory,
+    aiLoading,
+    aiResult,
+    setAiResult,
+    runAiSearch,
     activeRestaurant,
     setActiveRestaurant,
     openRestaurantMenu,
