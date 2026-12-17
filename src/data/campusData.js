@@ -302,3 +302,41 @@ export const DINEOUT_SLOTS = [
   "Sun • 1:30 PM",
   "Sun • 8:00 PM",
 ];
+
+export const INSTAMART_ADDONS = [
+  {
+    id: "im-coke-zero",
+    name: "Coca-Cola Zero Can (300ml)",
+    price: 40,
+    tag: "Cold Drink",
+    eta: "Synced with Gate Run",
+  },
+  {
+    id: "im-redbull",
+    name: "Red Bull Energy (250ml)",
+    price: 125,
+    tag: "Exam Fuel",
+    eta: "Synced with Gate Run",
+  },
+  {
+    id: "im-lays",
+    name: "Lay's Magic Masala (50g)",
+    price: 20,
+    tag: "Crunch",
+    eta: "Synced with Gate Run",
+  },
+  {
+    id: "im-darkchoc",
+    name: "Amul Dark Chocolate (40g)",
+    price: 55,
+    tag: "Sweet Fix",
+    eta: "Synced with Gate Run",
+  },
+];
+
+export const CAMPUS_AI_PROMPTS = [
+  "Veg meal under ₹200 — cover my ₹15 Relay fee with best coupon",
+  "Non-veg wrap or biryani under ₹260 with best student offer",
+  "Late-night pizza under ₹220 for Hostel B Room 304",
+];
+

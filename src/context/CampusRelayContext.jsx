@@ -9,6 +9,9 @@ import {
   mcpGetRestaurantMenu,
   mcpFetchFoodCoupons,
   mcpApplyFoodCoupon,
+  mcpSearchInstamartAddons,
+  mcpAddInstamartAddon,
+  mcpSearchDineoutVenues,
   mcpGetDineoutSlots,
   mcpConfirmDineoutBooking,
 } from "../services/swiggyMcpClient";
@@ -127,6 +130,57 @@ export function CampusRelayProvider({ children }) {
       ];
     });
   }, []);
+
+  const addInstamartAddon = useCallback(
+    async (addon) => {
+      await mcpAddInstamartAddon(addon, pushMcpTrace);
+      setCart((prev) => {
+        const existing = prev.find((i) => i.id === addon.id);
+        if (existing) {
+          return prev.map((i) => (i.id === addon.id ? { ...i, qty: i.qty + 1 } : i));
+        }
+        return [
+          ...prev,
+          {
+            id: addon.id,
+            name: `${addon.name} (Instamart)`,
+            price: addon.price,
+            qty: 1,
+            isInstamart: true,
+            restaurantId: prev[0]?.restaurantId || "instamart",
+            restaurantName: prev[0]?.restaurantName || "Swiggy Instamart",
+          },
+        ];
+      });
+    },
+    [pushMcpTrace]
+  );
+
+  const loadInstamartAddons = useCallback(async () => {
+    return await mcpSearchInstamartAddons("late night campus drinks snacks", pushMcpTrace);
+  }, [pushMcpTrace]);
+
+  const applyAiBundle = useCallback(({ restaurant, item, couponCode, couponSavings: savings }) => {
+    setCart([
+      {
+        ...item,
+        qty: 1,
+        restaurantId: restaurant.id,
+        restaurantName: restaurant.name,
+      },
+    ]);
+    setAppliedCoupon({ code: couponCode });
+    setCouponSavings(savings);
+    setRelayEnabled(true);
+    setIsCartOpen(true);
+  }, []);
+
+  const searchDineoutSquad = useCallback(
+    async ({ partySize, budgetPerHead }) => {
+      return await mcpSearchDineoutVenues({ partySize, budgetPerHead }, pushMcpTrace);
+    },
+    [pushMcpTrace]
+  );
 
   const updateCartQty = useCallback((itemId, delta) => {
     setCart((prev) =>
@@ -443,6 +497,10 @@ export function CampusRelayProvider({ children }) {
     setIsCartOpen,
     cart,
     addToCart,
+    addInstamartAddon,
+    loadInstamartAddons,
+    applyAiBundle,
+    searchDineoutSquad,
     updateCartQty,
     cartSubtotal,
     cartItemCount,

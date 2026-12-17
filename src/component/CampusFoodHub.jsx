@@ -11,8 +11,9 @@ import {
   FiCheckCircle,
   FiAlertTriangle,
 } from "react-icons/fi";
-import { CAMPUS_RESTAURANTS, CAMPUS_COUPONS } from "../data/campusData";
+import { CAMPUS_RESTAURANTS, CAMPUS_COUPONS, INSTAMART_ADDONS } from "../data/campusData";
 import { useCampusRelay } from "../context/CampusRelayContext";
+import CampusAiConcierge from "./CampusAiConcierge";
 
 const CATEGORIES = ["All", "Biryani", "Rolls", "Pizzas", "Burgers"];
 
@@ -31,6 +32,8 @@ export default function CampusFoodHub() {
     setIsCartOpen,
     cart,
     addToCart,
+    addInstamartAddon,
+    loadInstamartAddons,
     updateCartQty,
     cartSubtotal,
     cartItemCount,
@@ -68,8 +71,9 @@ export default function CampusFoodHub() {
   useEffect(() => {
     if (isCartOpen && cartSubtotal > 0) {
       fetchCoupons();
+      loadInstamartAddons();
     }
-  }, [isCartOpen, cartSubtotal, fetchCoupons]);
+  }, [isCartOpen, cartSubtotal, fetchCoupons, loadInstamartAddons]);
 
   const handleApplyCoupon = async (code) => {
     const res = await applyCouponCode(code);
@@ -109,6 +113,9 @@ export default function CampusFoodHub() {
           ))}
         </div>
       </div>
+
+      {/* Ask Swiggy Campus AI — Multi-Tool MCP Agent */}
+      <CampusAiConcierge />
 
       {/* Campus Restaurant Grid */}
       {restaurants.length === 0 ? (
@@ -425,6 +432,47 @@ export default function CampusFoodHub() {
                         </p>
                       </div>
                     )}
+                  </div>
+
+                  {/* Swiggy Instamart MCP — 1-Click Same-Relay Add-on */}
+                  <div className="bg-white rounded-2xl p-4 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.06),0px_0px_0px_1px_rgba(25,28,33,0.07)]">
+                    <div className="flex items-center justify-between mb-2.5">
+                      <span className="text-xs font-bold text-[#1C1E26]">
+                        Add Drink or Snack · Swiggy Instamart MCP
+                      </span>
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                        ₹0 Extra Relay Fee
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {INSTAMART_ADDONS.map((addon) => {
+                        const added = cart.some((c) => c.id === addon.id);
+                        return (
+                          <button
+                            key={addon.id}
+                            type="button"
+                            onClick={() => addInstamartAddon(addon)}
+                            className={`text-left p-2.5 rounded-xl border transition cursor-pointer ${
+                              added
+                                ? "bg-emerald-50 border-emerald-300"
+                                : "bg-[#FAF8F5] hover:bg-orange-50/60 border-stone-200/80"
+                            }`}
+                          >
+                            <p className="text-[11px] font-bold text-[#1C1E26] line-clamp-1">
+                              {addon.name}
+                            </p>
+                            <div className="flex items-center justify-between mt-1">
+                              <span className="text-xs font-extrabold text-[#1C1E26]">
+                                ₹{addon.price}
+                              </span>
+                              <span className="text-[10px] font-bold text-[#ff5200]">
+                                {added ? "Added" : "+ Add"}
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   {/* Swiggy Food MCP Coupons */}
