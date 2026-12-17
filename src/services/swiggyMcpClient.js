@@ -3,6 +3,7 @@ import {
   CAMPUS_COUPONS,
   DINEOUT_SLOTS,
   INSTAMART_ADDONS,
+  SCENES_EVENTS,
 } from "../data/campusData";
 import { dineoutRestaurants } from "../../Utils/DineData";
 
@@ -12,6 +13,7 @@ const ENDPOINT_MAP = {
   food: "https://mcp.swiggy.com/food",
   im: "https://mcp.swiggy.com/im",
   dineout: "https://mcp.swiggy.com/dineout",
+  scenes: "https://mcp.swiggy.com/scenes",
 };
 
 export async function getMcpConnectionStatus() {
@@ -325,6 +327,42 @@ export async function mcpConfirmDineoutBooking(
       bookingId: `SWG-DN-${Math.floor(100000 + Math.random() * 900000)}`,
       status: "CONFIRMED",
       summary: `Booked ${partySize} seats (${slot})`,
+    }),
+    onTrace
+  );
+}
+
+// ============================================================
+// 4. SWIGGY SCENES MCP (mcp.swiggy.com/scenes)
+// ============================================================
+export async function mcpSearchScenesEvents(query = "weekend campus events", onTrace) {
+  return invokeSwiggyMcp(
+    "scenes",
+    "search_events",
+    { query, boost: "1.5x_campus_wallet" },
+    () => SCENES_EVENTS,
+    onTrace
+  );
+}
+
+export async function mcpBookScenesTickets(
+  { eventTitle, date, tickets, walletUsed, scenesCreditValue },
+  onTrace
+) {
+  return invokeSwiggyMcp(
+    "scenes",
+    "book_tickets",
+    {
+      event: eventTitle,
+      date,
+      tickets,
+      campus_wallet_redeemed: walletUsed,
+      scenes_1_5x_value: scenesCreditValue,
+    },
+    () => ({
+      ticketId: `SWG-SC-${Math.floor(100000 + Math.random() * 900000)}`,
+      status: "CONFIRMED",
+      summary: `Booked ${tickets} ticket${tickets > 1 ? "s" : ""} (${date})`,
     }),
     onTrace
   );

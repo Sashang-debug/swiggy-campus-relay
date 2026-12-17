@@ -340,3 +340,30 @@ export const CAMPUS_AI_PROMPTS = [
   "Late-night pizza under ₹220 for Hostel B Room 304",
 ];
 
+export const SCENES_EVENTS = [
+  {
+    id: "sc-standup-1",
+    title: "Friday Late-Night Stand-Up Comedy",
+    venue: "The Laugh Club · 3.4 km from Campus",
+    date: "Fri · 8:00 PM",
+    pricePerTicket: 299,
+    category: "Comedy",
+  },
+  {
+    id: "sc-indie-2",
+    title: "Indie Acoustic & Chai Sessions",
+    venue: "Courtyard Studio · 2.8 km from Campus",
+    date: "Sat · 7:00 PM",
+    pricePerTicket: 249,
+    category: "Live Music",
+  },
+  {
+    id: "sc-screening-3",
+    title: "Rooftop Match Screening & Quiz Night",
+    venue: "Social Deck · 4.1 km from Campus",
+    date: "Sun · 7:30 PM",
+    pricePerTicket: 199,
+    category: "Campus Hangout",
+  },
+];
+

@@ -22,6 +22,7 @@ const MCP_ENDPOINTS = {
   food: "https://mcp.swiggy.com/food",
   im: "https://mcp.swiggy.com/im",
   dineout: "https://mcp.swiggy.com/dineout",
+  scenes: "https://mcp.swiggy.com/scenes",
 };
 
 let activeBearerToken = process.env.SWIGGY_MCP_TOKEN || "";

@@ -14,6 +14,8 @@ import {
   mcpSearchDineoutVenues,
   mcpGetDineoutSlots,
   mcpConfirmDineoutBooking,
+  mcpSearchScenesEvents,
+  mcpBookScenesTickets,
 } from "../services/swiggyMcpClient";
 
 const CampusRelayContext = createContext(null);
@@ -71,9 +73,10 @@ export function CampusRelayProvider({ children }) {
     },
   ]);
 
-  // Dineout Booking Modal (for 1.5x Campus Wallet redemption)
+  // Dineout & Scenes Booking Modals (for 1.5x Campus Wallet redemption)
   const [dineoutModalRest, setDineoutModalRest] = useState(null);
   const [dineoutBookings, setDineoutBookings] = useState([]);
+  const [scenesModalOpen, setScenesModalOpen] = useState(false);
 
   // Live Swiggy MCP Trace Logs
   const [mcpLogs, setMcpLogs] = useState([]);
@@ -477,6 +480,52 @@ export function CampusRelayProvider({ children }) {
     [pushMcpTrace]
   );
 
+  // Swiggy Scenes 1.5x Booking Modal helpers
+  const openScenesBooking = useCallback(async () => {
+    setScenesModalOpen(true);
+    await mcpSearchScenesEvents("weekend student comedy music", pushMcpTrace);
+  }, [pushMcpTrace]);
+
+  const confirmScenesWithWallet = useCallback(
+    async ({ event, tickets, walletToUse }) => {
+      const scenesValue = Math.round(walletToUse * 1.5);
+      const res = await mcpBookScenesTickets(
+        {
+          eventTitle: event.title,
+          date: event.date,
+          tickets,
+          walletUsed: walletToUse,
+          scenesCreditValue: scenesValue,
+        },
+        pushMcpTrace
+      );
+
+      if (walletToUse > 0) {
+        setWalletBalance((w) => Math.max(0, w - walletToUse));
+        setWalletHistory((prev) => [
+          {
+            id: `wh-${Date.now()}`,
+            title: `1.5x Scenes Boost: ${event.title} (₹${walletToUse} → ₹${scenesValue} off)`,
+            amount: -walletToUse,
+            type: "spend_scenes",
+            time: "Just now",
+          },
+          ...prev,
+        ]);
+      }
+
+      return {
+        ticketId: res.data?.ticketId,
+        eventTitle: event.title,
+        date: event.date,
+        tickets,
+        walletUsed: walletToUse,
+        scenesSavings: scenesValue,
+      };
+    },
+    [pushMcpTrace]
+  );
+
   const value = {
     activePage,
     setActivePage,
@@ -533,6 +582,10 @@ export function CampusRelayProvider({ children }) {
     openDineoutBooking,
     confirmDineoutWithWallet,
     dineoutBookings,
+    scenesModalOpen,
+    setScenesModalOpen,
+    openScenesBooking,
+    confirmScenesWithWallet,
     mcpLogs,
     pushMcpTrace,
   };

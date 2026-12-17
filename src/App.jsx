@@ -11,6 +11,7 @@ import FoodOption from "./component/FoodOption";
 import Grocery from "./component/Grocery";
 import Dineout from "./component/Dineout";
 import DineoutBookingModal from "./component/DineoutBookingModal";
+import ScenesBookingModal from "./component/ScenesBookingModal";
 import Banner from "./component/Banner";
 import Cites from "./component/Cites";
 import OrderGrocer from "./component/OrderGrocer";
@@ -47,6 +48,7 @@ function AppShell() {
       )}
 
       <DineoutBookingModal />
+      <ScenesBookingModal />
       <McpTracePill />
     </div>
   );

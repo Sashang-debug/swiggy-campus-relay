@@ -9,6 +9,7 @@ export default function WalletPage() {
     walletHistory,
     setActivePage,
     openDineoutBooking,
+    openScenesBooking,
     matchedZoneRelay,
     sessionDeliveredCount,
   } = useCampusRelay();
@@ -61,33 +62,39 @@ export default function WalletPage() {
             <div className="sm:pl-6 sm:border-l sm:border-stone-200/80">
               <p className="text-xs font-bold text-[#ff5200] inline-flex items-center gap-1.5">
                 <FiTrendingUp className="w-4 h-4" />
-                Swiggy Dineout Value (1.5x Boost)
+                Dineout &amp; Scenes Value (1.5x Boost)
               </p>
               <p className="text-4xl font-extrabold tracking-tight text-[#ff5200] mt-1">
                 ₹{dineoutValue}
               </p>
               <p className="text-xs text-stone-500 mt-1">
-                Every ₹100 earned = ₹150 off weekend dining with friends
+                Every ₹100 earned = ₹150 off Dineout dinners or Scenes events
               </p>
             </div>
           </div>
 
           {/* Action Row */}
-          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button
               type="button"
               onClick={() => openDineoutBooking(dineoutRestaurants[0])}
-              className="flex-1 bg-[#ff5200] hover:bg-[#e54900] text-white font-bold text-sm py-3.5 px-5 rounded-xl cursor-pointer inline-flex items-center justify-center whitespace-nowrap transition shadow-[0px_4px_12px_rgba(255,82,0,0.25)]"
+              className="bg-[#ff5200] hover:bg-[#e54900] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl cursor-pointer inline-flex items-center justify-center whitespace-nowrap transition shadow-[0px_4px_12px_rgba(255,82,0,0.25)]"
             >
-              {walletBalance > 0
-                ? `Redeem ₹${dineoutValue} on Swiggy Dineout (1.5x)`
-                : "Explore Swiggy Dineout Venues"}
+              Redeem on Dineout (1.5x)
+            </button>
+
+            <button
+              type="button"
+              onClick={openScenesBooking}
+              className="bg-[#1C1E26] hover:bg-black text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl cursor-pointer inline-flex items-center justify-center whitespace-nowrap transition"
+            >
+              Redeem on Scenes (1.5x)
             </button>
 
             <button
               type="button"
               onClick={() => setActivePage("home")}
-              className="bg-[#FAF8F5] hover:bg-stone-100 text-[#1C1E26] border border-stone-200 font-bold text-sm py-3.5 px-5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap transition"
+              className="bg-[#FAF8F5] hover:bg-stone-100 text-[#1C1E26] border border-stone-200 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap transition"
             >
               <FiShoppingBag className="w-4 h-4 text-[#ff5200]" />
               Order Food (1:1)

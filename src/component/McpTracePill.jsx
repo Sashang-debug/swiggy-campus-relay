@@ -11,6 +11,7 @@ const DOMAIN_COLOR = {
   food: "text-[#ff5200]",
   im: "text-sky-400",
   dineout: "text-emerald-400",
+  scenes: "text-purple-400",
 };
 
 export default function McpTracePill() {
