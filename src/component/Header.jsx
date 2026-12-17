@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   FiMapPin,
   FiSearch,
@@ -6,6 +6,8 @@ import {
   FiShield,
   FiUserCheck,
   FiCreditCard,
+  FiChevronDown,
+  FiCheck,
 } from "react-icons/fi";
 import { HOSTEL_PROFILES } from "../data/campusData";
 import { useCampusRelay } from "../context/CampusRelayContext";
@@ -27,6 +29,26 @@ export default function Header() {
     activeOrder,
   } = useCampusRelay();
 
+  const [locationOpen, setLocationOpen] = useState(false);
+  const locationRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (locationRef.current && !locationRef.current.contains(e.target)) {
+        setLocationOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === "Escape") setLocationOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, []);
+
   const handleSearchChange = (e) => {
     const val = e.target.value;
     setSearchQuery(val);
@@ -39,7 +61,7 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-[#ff5200] m-0 relative overflow-hidden">
+    <header className="bg-[#ff5200] m-0 relative">
       {/* Top Sticky-Style Navigation */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4 relative z-10">
         <div className="flex items-center gap-3">
@@ -175,25 +197,86 @@ export default function Header() {
           </div>
 
           {/* Hostel Location Selector + Live Search */}
-          <div className="max-w-4xl mx-auto px-6 pb-8 relative z-10">
+          <div className="max-w-4xl mx-auto px-6 pb-8 relative z-20">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-              <div className="md:col-span-5 relative flex items-center bg-white rounded-2xl px-4 py-3 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)]">
-                <FiMapPin className="w-5 h-5 text-[#ff5200] shrink-0 mr-2.5" />
-                <select
-                  aria-label="Select Hostel Delivery Location"
-                  value={hostelProfile.id}
-                  onChange={(e) => {
-                    const next = HOSTEL_PROFILES.find((h) => h.id === e.target.value);
-                    if (next) setHostelProfile(next);
-                  }}
-                  className="w-full bg-transparent text-sm sm:text-base font-semibold text-[#1C1E26] focus:outline-none cursor-pointer"
+              {/* Custom Polished Hostel Popover Dropdown */}
+              <div ref={locationRef} className="md:col-span-5 relative">
+                <button
+                  type="button"
+                  onClick={() => setLocationOpen((prev) => !prev)}
+                  aria-expanded={locationOpen}
+                  aria-haspopup="listbox"
+                  className="w-full flex items-center justify-between gap-2 bg-white hover:bg-[#FFFDFB] rounded-2xl px-4 py-3 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)] cursor-pointer transition text-left"
                 >
-                  {HOSTEL_PROFILES.map((h) => (
-                    <option key={h.id} value={h.id}>
-                      {h.label} ({h.zone === "boys" ? "Boys' Zone" : "Girls' Zone"})
-                    </option>
-                  ))}
-                </select>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <FiMapPin className="w-5 h-5 text-[#ff5200] shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[#1C1E26] truncate leading-tight">
+                        {hostelProfile.label}
+                      </p>
+                      <p className="text-[11px] font-semibold text-stone-500 truncate leading-tight mt-0.5">
+                        {hostelProfile.zoneLabel} · {hostelProfile.walkMins}m gate walk
+                      </p>
+                    </div>
+                  </div>
+                  <FiChevronDown
+                    className={`w-4 h-4 text-stone-400 shrink-0 transition-transform duration-200 ${
+                      locationOpen ? "rotate-180 text-[#ff5200]" : ""
+                    }`}
+                  />
+                </button>
+
+                {locationOpen && (
+                  <div
+                    role="listbox"
+                    className="absolute left-0 right-0 mt-2 bg-white rounded-2xl p-2 border border-stone-200/80 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_12px_28px_-6px_rgba(0,0,0,0.18)] z-50 space-y-2"
+                  >
+                    {[
+                      { zone: "boys", title: "Boys' Hostel Zone" },
+                      { zone: "girls", title: "Girls' Hostel Zone" },
+                    ].map((group) => (
+                      <div key={group.zone}>
+                        <p className="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                          {group.title}
+                        </p>
+                        <div className="space-y-0.5">
+                          {HOSTEL_PROFILES.filter((h) => h.zone === group.zone).map((h) => {
+                            const selected = h.id === hostelProfile.id;
+                            return (
+                              <button
+                                key={h.id}
+                                type="button"
+                                role="option"
+                                aria-selected={selected}
+                                onClick={() => {
+                                  setHostelProfile(h);
+                                  setLocationOpen(false);
+                                }}
+                                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left cursor-pointer transition ${
+                                  selected
+                                    ? "bg-[#FFF4EB] text-[#1C1E26]"
+                                    : "hover:bg-stone-50 text-[#1C1E26]"
+                                }`}
+                              >
+                                <div className="min-w-0">
+                                  <p className="text-xs sm:text-sm font-bold truncate">
+                                    {h.label}
+                                  </p>
+                                  <p className="text-[11px] text-stone-500">
+                                    {h.walkMins} min Main Gate walk · Relay Active
+                                  </p>
+                                </div>
+                                {selected && (
+                                  <FiCheck className="w-4 h-4 text-[#ff5200] shrink-0" />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="md:col-span-7 relative flex items-center bg-white rounded-2xl px-4 py-3 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)]">
