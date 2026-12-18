@@ -24,26 +24,28 @@ function AppShell() {
     <div className="min-h-screen bg-[#FAF8F5]">
       <Header />
 
-      {activePage === "relay" ? (
-        <StudentRelayDashboard />
-      ) : activePage === "track" ? (
-        <OrderTrackingPage />
-      ) : activePage === "wallet" ? (
-        <WalletPage />
-      ) : (
-        <>
-          <CampusFoodHub />
-          <FoodOption />
-          <Dineout />
-          <Grocery />
-          <Banner />
-          <div id="cities-section">
-            <Cites />
-            <OrderGrocer />
-          </div>
-          <Footer />
-        </>
-      )}
+      <div key={activePage} className="animate-page-enter">
+        {activePage === "relay" ? (
+          <StudentRelayDashboard />
+        ) : activePage === "track" ? (
+          <OrderTrackingPage />
+        ) : activePage === "wallet" ? (
+          <WalletPage />
+        ) : (
+          <>
+            <CampusFoodHub />
+            <FoodOption />
+            <Dineout />
+            <Grocery />
+            <Banner />
+            <div id="cities-section">
+              <Cites />
+              <OrderGrocer />
+            </div>
+            <Footer />
+          </>
+        )}
+      </div>
 
       <DineoutBookingModal />
       <ScenesBookingModal />

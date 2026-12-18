@@ -32,7 +32,15 @@ export default function Header() {
   } = useCampusRelay();
 
   const [locationOpen, setLocationOpen] = useState(false);
+  const [isSwitchingMode, setIsSwitchingMode] = useState(false);
   const locationRef = useRef(null);
+
+  const handleModeSwitch = (nextRole) => {
+    if (nextRole === role) return;
+    setIsSwitchingMode(true);
+    setRole(nextRole);
+    setTimeout(() => setIsSwitchingMode(false), 420);
+  };
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -64,12 +72,19 @@ export default function Header() {
 
   return (
     <header className="bg-[#ff5200] m-0 relative">
-      {/* Top Navigation Bar — Clean Production Density */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4 relative z-20">
+      {/* Subtle Top Mode-Switch Loading Shimmer */}
+      {isSwitchingMode && (
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-white/25 overflow-hidden z-50">
+          <div className="h-full w-2/5 bg-white rounded-full animate-mode-bar" />
+        </div>
+      )}
+
+      {/* Top Navigation Bar — Locked 3-Column Grid so Toggle NEVER Shifts Position */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 grid grid-cols-2 md:grid-cols-3 items-center gap-4 relative z-20">
         <button
           type="button"
           onClick={() => setActivePage("home")}
-          className="cursor-pointer focus:outline-none"
+          className="cursor-pointer focus:outline-none justify-self-start"
           aria-label="Go to Swiggy Home"
         >
           <img
@@ -79,38 +94,44 @@ export default function Header() {
           />
         </button>
 
-        {/* Center Role Switcher */}
-        <div className="flex items-center bg-black/20 p-1 rounded-full border border-white/15">
-          <button
-            type="button"
-            onClick={() => setRole("buyer")}
-            className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
-              role === "buyer"
-                ? "bg-white text-[#ff5200] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.15)]"
-                : "text-white/90 hover:text-white"
-            }`}
-          >
-            Buyer
-          </button>
-          <button
-            type="button"
-            onClick={() => setRole("relay")}
-            className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 ${
-              role === "relay"
-                ? "bg-white text-[#ff5200] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.15)]"
-                : "text-white/90 hover:text-white"
-            }`}
-          >
-            <FiUserCheck className="w-3.5 h-3.5" />
-            Relay Mode
-            {activeOrder && activeOrder.status === "matched_gate" && (
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            )}
-          </button>
+        {/* Center Role Switcher — Fixed Width + Real Sliding White Pill */}
+        <div className="order-3 col-span-2 md:order-none md:col-span-1 justify-self-center">
+          <div className="relative grid grid-cols-2 w-[240px] bg-black/20 p-1 rounded-full border border-white/15 select-none">
+            {/* Sliding Active Pill */}
+            <span
+              aria-hidden="true"
+              className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-[0px_2px_6px_rgba(0,0,0,0.16)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                role === "relay" ? "translate-x-full" : "translate-x-0"
+              }`}
+            />
+
+            <button
+              type="button"
+              onClick={() => handleModeSwitch("buyer")}
+              className={`relative z-10 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap text-center ${
+                role === "buyer" ? "text-[#ff5200]" : "text-white/90 hover:text-white"
+              }`}
+            >
+              Buyer
+            </button>
+            <button
+              type="button"
+              onClick={() => handleModeSwitch("relay")}
+              className={`relative z-10 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5 ${
+                role === "relay" ? "text-[#ff5200]" : "text-white/90 hover:text-white"
+              }`}
+            >
+              <FiUserCheck className="w-3.5 h-3.5" />
+              Relay Mode
+              {activeOrder && activeOrder.status === "matched_gate" && (
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Right Actions: Wallet, Track Order (when active), Cart */}
-        <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
+        <div className="flex items-center justify-self-end gap-2.5 text-sm font-semibold text-white">
           <button
             type="button"
             onClick={() => setActivePage("wallet")}
