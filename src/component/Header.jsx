@@ -3,7 +3,6 @@ import {
   FiMapPin,
   FiSearch,
   FiShoppingBag,
-  FiShield,
   FiUserCheck,
   FiCreditCard,
   FiChevronDown,
@@ -65,29 +64,23 @@ export default function Header() {
 
   return (
     <header className="bg-[#ff5200] m-0 relative">
-      {/* Top Sticky-Style Navigation */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4 relative z-10">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setActivePage("home")}
-            className="cursor-pointer focus:outline-none"
-            aria-label="Go to Swiggy Home"
-          >
-            <img
-              className="w-36 h-10 object-contain"
-              src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/static-assets/images/swiggy_logo_white.png"
-              alt="Swiggy logo"
-            />
-          </button>
-          <span className="hidden sm:inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
-            <FiShield className="w-3.5 h-3.5" />
-            Campus Relay
-          </span>
-        </div>
+      {/* Top Navigation Bar — Clean Production Density */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4 relative z-20">
+        <button
+          type="button"
+          onClick={() => setActivePage("home")}
+          className="cursor-pointer focus:outline-none"
+          aria-label="Go to Swiggy Home"
+        >
+          <img
+            className="w-32 sm:w-36 h-9 object-contain"
+            src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/static-assets/images/swiggy_logo_white.png"
+            alt="Swiggy logo"
+          />
+        </button>
 
-        {/* Center Demo Role Switcher: Buyer View <-> Student Relay View */}
-        <div className="flex items-center bg-black/20 p-1 rounded-full border border-white/20">
+        {/* Center Role Switcher */}
+        <div className="flex items-center bg-black/20 p-1 rounded-full border border-white/15">
           <button
             type="button"
             onClick={() => setRole("buyer")}
@@ -97,45 +90,51 @@ export default function Header() {
                 : "text-white/90 hover:text-white"
             }`}
           >
-            Buyer View
+            Buyer
           </button>
           <button
             type="button"
             onClick={() => setRole("relay")}
-            className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 ${
               role === "relay"
                 ? "bg-white text-[#ff5200] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.15)]"
                 : "text-white/90 hover:text-white"
             }`}
           >
             <FiUserCheck className="w-3.5 h-3.5" />
-            Student Relay View
+            Relay Mode
             {activeOrder && activeOrder.status === "matched_gate" && (
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             )}
           </button>
         </div>
 
-        {/* Right Utility Actions: Campus Wallet + Cart */}
-        <div className="flex items-center gap-3 text-sm font-semibold text-white">
+        {/* Right Actions: Wallet, Track Order (when active), Cart */}
+        <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
           <button
             type="button"
             onClick={() => setActivePage("wallet")}
             className={`flex items-center gap-2 border px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap ${
               activePage === "wallet"
                 ? "bg-white text-[#1C1E26] border-white"
-                : "bg-white/15 hover:bg-white/25 border-white/25 text-white"
+                : "bg-white/15 hover:bg-white/25 border-white/20 text-white"
             }`}
-            title="Open Swiggy Campus Wallet (1:1 Food or 1.5x Dineout)"
+            title="Swiggy Campus Wallet (1.5x on Dineout & Scenes)"
           >
             <FiCreditCard
               className={`w-4 h-4 ${
-                activePage === "wallet" ? "text-[#ff5200]" : "text-amber-200"
+                activePage === "wallet" ? "text-[#ff5200]" : "text-white/90"
               }`}
             />
             <span>₹{walletBalance}</span>
-            <span className="hidden md:inline text-[11px] bg-amber-300 text-[#1C1E26] font-bold px-2 py-0.5 rounded-full">
-              1.5x Dineout = ₹{Math.round(walletBalance * 1.5)}
+            <span
+              className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${
+                activePage === "wallet"
+                  ? "bg-orange-100 text-[#ff5200]"
+                  : "bg-white/20 text-white"
+              }`}
+            >
+              1.5x
             </span>
           </button>
 
@@ -143,7 +142,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setActivePage("track")}
-              className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.2)]"
+              className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.18)]"
             >
               <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
               <span>Track Order</span>
@@ -154,7 +153,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="flex items-center gap-2 bg-[#1C1E26] hover:bg-black text-white px-4 py-2 rounded-xl transition cursor-pointer whitespace-nowrap shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.2)]"
+              className="flex items-center gap-2 bg-[#1C1E26] hover:bg-black text-white px-4 py-2 rounded-xl transition cursor-pointer whitespace-nowrap shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.18)]"
             >
               <FiShoppingBag className="w-4 h-4" />
               <span>Cart</span>
@@ -168,48 +167,40 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Buyer Hero (Only shown on Home page — hidden on Track Order & Student Relay pages) */}
+      {/* Buyer Hero — Crisp, Minimal Production Swiggy Aesthetic */}
       {activePage === "home" && (
-        <>
-          <div className="pt-8 pb-6 relative">
-            <img
-              className="hidden lg:block h-80 w-52 object-contain absolute top-0 left-0 pointer-events-none select-none opacity-95"
-              src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Veggies_new.png"
-              alt="Fresh vegetables illustration"
-            />
-            <img
-              className="hidden lg:block h-80 w-52 object-contain absolute top-0 right-0 pointer-events-none select-none opacity-95"
-              src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Sushi_replace.png"
-              alt="Sushi platter illustration"
-            />
+        <div className="relative">
+          <img
+            className="hidden lg:block h-72 w-48 object-contain absolute -top-2 left-0 pointer-events-none select-none opacity-95"
+            src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Veggies_new.png"
+            alt="Fresh vegetables illustration"
+          />
+          <img
+            className="hidden lg:block h-72 w-48 object-contain absolute -top-2 right-0 pointer-events-none select-none opacity-95"
+            src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Sushi_replace.png"
+            alt="Sushi platter illustration"
+          />
 
-            <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
-              <div className="inline-flex items-center gap-2 bg-black/20 text-white/95 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-4 border border-white/15">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                After 8 PM Hostel Mode Active • Verified Student Relays Online
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] leading-[1.15] tracking-tight text-white font-extrabold">
-                Late-night hostel cravings, delivered to your room door.
+          <div className="max-w-4xl mx-auto px-6 pt-8 pb-10 relative z-20">
+            <div className="text-center mb-7">
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] leading-[1.14] tracking-tight text-white font-extrabold">
+                Order food to your hostel room.
               </h1>
-              <p className="mt-3 text-white/90 text-sm sm:text-base max-w-2xl mx-auto">
-                No more 15-minute Main Gate walks in the cold or dark. Add{" "}
-                <strong className="text-white">Room-Door Relay (+₹15)</strong> with 2-OTP security,
-                same-gender hostel matching &amp; 1.5x Dineout rewards.
+              <p className="mt-2.5 text-white/90 text-sm sm:text-base font-medium">
+                Room-Door Relay (+₹15) · 2-OTP verified · Same-gender zones
               </p>
             </div>
-          </div>
 
-          {/* Hostel Location Selector + Live Search */}
-          <div className="max-w-4xl mx-auto px-6 pb-8 relative z-20">
+            {/* Hostel Location Selector + Unified Search & AI Bar */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-              {/* Custom Polished Hostel Popover Dropdown */}
+              {/* Custom Hostel Popover */}
               <div ref={locationRef} className="md:col-span-5 relative">
                 <button
                   type="button"
                   onClick={() => setLocationOpen((prev) => !prev)}
                   aria-expanded={locationOpen}
                   aria-haspopup="listbox"
-                  className="w-full flex items-center justify-between gap-2 bg-white hover:bg-[#FFFDFB] rounded-2xl px-4 py-3 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)] cursor-pointer transition text-left"
+                  className="w-full h-14 flex items-center justify-between gap-2 bg-white hover:bg-[#FFFDFB] rounded-2xl px-4 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)] cursor-pointer transition text-left"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <FiMapPin className="w-5 h-5 text-[#ff5200] shrink-0" />
@@ -217,8 +208,9 @@ export default function Header() {
                       <p className="text-sm font-bold text-[#1C1E26] truncate leading-tight">
                         {hostelProfile.label}
                       </p>
-                      <p className="text-[11px] font-semibold text-stone-500 truncate leading-tight mt-0.5">
-                        {hostelProfile.zoneLabel} · {hostelProfile.walkMins}m gate walk
+                      <p className="text-[11px] font-medium text-stone-500 truncate leading-tight mt-0.5">
+                        {hostelProfile.zone === "boys" ? "Boys' Zone" : "Girls' Zone"} ·{" "}
+                        {hostelProfile.walkMins}m gate walk
                       </p>
                     </div>
                   </div>
@@ -266,7 +258,7 @@ export default function Header() {
                                     {h.label}
                                   </p>
                                   <p className="text-[11px] text-stone-500">
-                                    {h.walkMins} min Main Gate walk · Relay Active
+                                    {h.walkMins}m gate walk · Relay active
                                   </p>
                                 </div>
                                 {selected && (
@@ -282,20 +274,20 @@ export default function Header() {
                 )}
               </div>
 
-              {/* Unified Smart Search + Ask Swiggy Campus AI Bar */}
+              {/* Unified Search + Ask AI */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   runAiSearch(searchQuery);
                 }}
-                className="md:col-span-7 relative flex items-center bg-white rounded-2xl pl-4 pr-2 py-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)]"
+                className="md:col-span-7 h-14 relative flex items-center bg-white rounded-2xl pl-4 pr-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.12)]"
               >
-                <FiSearch className="w-5 h-5 text-slate-400 shrink-0 mr-2.5" />
+                <FiSearch className="w-4 h-4 text-slate-400 shrink-0 mr-2.5" />
                 <input
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  className="w-full bg-transparent text-sm text-[#1C1E26] placeholder:text-slate-400 focus:outline-none py-1"
-                  placeholder='Search food or ask AI: "Veg under ₹200 + best coupon"'
+                  className="w-full bg-transparent text-sm text-[#1C1E26] placeholder:text-slate-400 focus:outline-none"
+                  placeholder="Search dishes or ask AI for best deal..."
                   type="text"
                 />
                 <button
@@ -309,39 +301,34 @@ export default function Header() {
               </form>
             </div>
 
-            {/* Subtle One-Click AI Prompt Chips under Unified Search Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-3">
+            {/* Ultra-Clean Single-Row Quick AI Chips */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-3.5">
               {CAMPUS_AI_PROMPTS.map((chip) => (
                 <button
-                  key={chip}
+                  key={chip.label}
                   type="button"
-                  onClick={() => runAiSearch(chip)}
-                  className="text-[11px] font-semibold text-white/95 hover:text-white bg-black/15 hover:bg-black/25 border border-white/20 px-3 py-1 rounded-full cursor-pointer transition"
+                  onClick={() => runAiSearch(chip.prompt)}
+                  className="text-xs font-semibold text-white/95 hover:text-white bg-black/15 hover:bg-black/25 border border-white/20 px-3.5 py-1.5 rounded-full cursor-pointer transition whitespace-nowrap"
                 >
-                  {chip}
+                  {chip.label}
                 </button>
               ))}
             </div>
 
-            {/* Clean Quick Action Cards (replaces external corporate links) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+            {/* Clean, Minimal 2-Card Entry Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
               <button
                 type="button"
                 onClick={() => scrollToSection("campus-food-hub")}
-                className="text-left bg-[#FFFBF7] hover:bg-white rounded-2xl p-5 flex items-center justify-between transition cursor-pointer shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_6px_12px_-3px_rgba(0,0,0,0.12)] group"
+                className="text-left bg-[#FFFDFB] hover:bg-white rounded-2xl px-5 py-4 flex items-center justify-between gap-4 transition cursor-pointer shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_6px_12px_-3px_rgba(0,0,0,0.12)]"
               >
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#ff5200]">
-                    Swiggy Food MCP
-                  </span>
-                  <h2 className="text-xl font-extrabold text-[#1C1E26] mt-0.5">
-                    Hostel Food Delivery
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                    Room-Door Relay (+₹15) • 2-OTP Verified
+                  <h2 className="text-lg font-extrabold text-[#1C1E26]">Food Delivery</h2>
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    Hostel room-door delivery in minutes
                   </p>
                 </div>
-                <span className="shrink-0 whitespace-nowrap inline-flex items-center justify-center bg-[#ff5200] text-white text-xs font-bold px-4 py-2.5 rounded-xl group-hover:bg-[#e54900] transition">
+                <span className="shrink-0 whitespace-nowrap inline-flex items-center justify-center bg-[#ff5200] text-white text-xs font-bold px-4 py-2 rounded-xl">
                   Order Now
                 </span>
               </button>
@@ -349,28 +336,23 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => scrollToSection("dineout-section")}
-                className="text-left bg-[#FFFBF7] hover:bg-white rounded-2xl p-5 flex items-center justify-between transition cursor-pointer shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_6px_12px_-3px_rgba(0,0,0,0.12)] group"
+                className="text-left bg-[#FFFDFB] hover:bg-white rounded-2xl px-5 py-4 flex items-center justify-between gap-4 transition cursor-pointer shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_6px_12px_-3px_rgba(0,0,0,0.12)]"
               >
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                    Swiggy Dineout MCP • 1.5x Boost
-                  </span>
-                  <h2 className="text-xl font-extrabold text-[#1C1E26] mt-0.5">
-                    Weekend Squad Dineout
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <h2 className="text-lg font-extrabold text-[#1C1E26]">Dineout &amp; Scenes</h2>
+                  <p className="text-xs text-stone-500 mt-0.5">
                     {walletBalance > 0
-                      ? `Redeem ₹${walletBalance} Wallet as ₹${Math.round(walletBalance * 1.5)} Off`
-                      : "Earn ₹15/drop • Redeem at 1.5x on Dineout"}
+                      ? `₹${Math.round(walletBalance * 1.5)} ready with 1.5x boost`
+                      : "1.5x boost on Campus Wallet credits"}
                   </p>
                 </div>
-                <span className="shrink-0 whitespace-nowrap inline-flex items-center justify-center bg-[#1C1E26] text-white text-xs font-bold px-4 py-2.5 rounded-xl group-hover:bg-black transition">
+                <span className="shrink-0 whitespace-nowrap inline-flex items-center justify-center bg-[#1C1E26] text-white text-xs font-bold px-4 py-2 rounded-xl">
                   Explore
                 </span>
               </button>
             </div>
           </div>
-        </>
+        </div>
       )}
     </header>
   );

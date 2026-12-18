@@ -84,16 +84,11 @@ export default function CampusFoodHub() {
 
   return (
     <section id="campus-food-hub" className="max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-6">
-      {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      {/* Section Header — Clean Production Copy */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff5200] mb-1">
-            <span>Swiggy Food MCP</span>
-            <span>•</span>
-            <span>Main Gate → {hostelProfile.label}</span>
-          </div>
-          <h2 className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-[#1C1E26]">
-            Order late-night food with Room-Door Relay
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#1C1E26]">
+            Late-night near {hostelProfile.hostel}
           </h2>
         </div>
 

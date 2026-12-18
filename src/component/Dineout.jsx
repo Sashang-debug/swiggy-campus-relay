@@ -19,18 +19,13 @@ export default function Dineout() {
     <section id="dineout-section" className="max-w-7xl mx-auto px-6 lg:px-10 py-10">
       <div className="flex flex-wrap justify-between items-end gap-4 mb-6">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-            Swiggy Dineout MCP • 1.5x Campus Wallet Multiplier
-          </span>
-          <h2 className="font-extrabold text-2xl sm:text-[26px] tracking-tight text-[#1C1E26] mt-0.5">
-            Discover best restaurants on Dineout
+          <h2 className="font-extrabold text-2xl tracking-tight text-[#1C1E26]">
+            Best restaurants on Dineout
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Spend your ₹{walletBalance} Campus Relay earnings at{" "}
-            <strong className="text-emerald-700">
-              1.5x value (₹{Math.round(walletBalance * 1.5)} off)
-            </strong>{" "}
-            on weekend dinners with friends.
+          <p className="text-xs sm:text-sm text-stone-500 mt-1">
+            {walletBalance > 0
+              ? `Redeem ₹${walletBalance} wallet as ₹${Math.round(walletBalance * 1.5)} off (1.5x)`
+              : "Earn Relay credits and redeem at 1.5x on weekend dining"}
           </p>
         </div>
         <div className="flex gap-2">

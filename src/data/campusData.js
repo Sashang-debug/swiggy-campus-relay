@@ -335,9 +335,18 @@ export const INSTAMART_ADDONS = [
 ];
 
 export const CAMPUS_AI_PROMPTS = [
-  "Veg meal under ₹200 — cover my ₹15 Relay fee with best coupon",
-  "Non-veg wrap or biryani under ₹260 with best student offer",
-  "Late-night pizza under ₹220 for Hostel B Room 304",
+  {
+    label: "Veg under ₹200",
+    prompt: "Veg meal under ₹200 — cover my ₹15 Relay fee with best coupon",
+  },
+  {
+    label: "Non-veg under ₹260",
+    prompt: "Non-veg wrap or biryani under ₹260 with best student offer",
+  },
+  {
+    label: "Late-night pizza",
+    prompt: "Late-night pizza under ₹220 with best coupon",
+  },
 ];
 
 export const SCENES_EVENTS = [

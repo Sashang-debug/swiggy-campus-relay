@@ -2,7 +2,6 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { CampusRelayProvider, useCampusRelay } from "./context/CampusRelayContext";
 import Header from "./component/Header";
-import TrackOrderBar from "./component/TrackOrderBar";
 import OrderTrackingPage from "./component/OrderTrackingPage";
 import CampusFoodHub from "./component/CampusFoodHub";
 import StudentRelayDashboard from "./component/StudentRelayDashboard";
@@ -43,7 +42,6 @@ function AppShell() {
             <OrderGrocer />
           </div>
           <Footer />
-          <TrackOrderBar />
         </>
       )}
 
