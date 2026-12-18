@@ -296,7 +296,7 @@ export function CampusRelayProvider({ children }) {
       setRelayOrders((orders) => [
         {
           id: orderId,
-          buyerName: "You (Live Order)",
+          buyerName: "You",
           restaurant: restName,
           itemsSummary,
           hostel: hostelProfile.hostel,
@@ -353,7 +353,7 @@ export function CampusRelayProvider({ children }) {
         return [
           {
             id: prev.id,
-            buyerName: "You (Live Order)",
+            buyerName: "You",
             restaurant: prev.restaurant,
             itemsSummary: prev.itemsSummary,
             hostel: prev.hostel,
