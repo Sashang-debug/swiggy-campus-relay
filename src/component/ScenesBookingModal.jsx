@@ -43,12 +43,9 @@ export default function ScenesBookingModal() {
         <div className="bg-[#1C1E26] text-white px-6 py-5 flex items-start justify-between">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-purple-300">
-              Swiggy Scenes MCP · 1.5x Campus Wallet Boost
+              Swiggy Scenes · 1.5x Wallet
             </span>
-            <h3 className="text-xl font-extrabold mt-0.5">Weekend Campus Events</h3>
-            <p className="text-xs text-slate-300 mt-0.5">
-              Redeem Relay credits at 1.5x on local comedy, music &amp; screenings
-            </p>
+            <h3 className="text-xl font-extrabold mt-0.5">Weekend Events</h3>
           </div>
           <button
             type="button"
@@ -94,7 +91,7 @@ export default function ScenesBookingModal() {
               <div className="space-y-2">
                 <label className="text-xs font-bold text-[#1C1E26] inline-flex items-center gap-1.5">
                   <FiMusic className="w-4 h-4 text-[#ff5200]" />
-                  Live Weekend Events (Swiggy Scenes MCP)
+                  Select Event
                 </label>
                 {SCENES_EVENTS.map((ev) => {
                   const active = ev.id === selectedEvent.id;
@@ -148,25 +145,17 @@ export default function ScenesBookingModal() {
                 </div>
               </div>
 
-              {/* 1.5x Wallet Toggle */}
-              <label className="flex items-start justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 cursor-pointer">
-                <div>
-                  <p className="text-xs font-extrabold text-emerald-900 inline-flex items-center gap-1.5">
-                    <FiTrendingUp className="w-4 h-4 text-emerald-700" />
-                    Redeem Campus Wallet at 1.5x Value
-                  </p>
-                  <p className="text-xs text-emerald-800 mt-1">
-                    Use <strong>₹{walletBalance}</strong> Relay credits →{" "}
-                    <strong>₹{Math.round(walletBalance * 1.5)} OFF</strong> (Payable: ₹
-                    {finalPayable})
-                  </p>
-                </div>
+              <label className="flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 cursor-pointer">
+                <p className="text-xs font-bold text-emerald-900 inline-flex items-center gap-1.5">
+                  <FiTrendingUp className="w-3.5 h-3.5 text-emerald-700" />
+                  Apply ₹{walletBalance} Wallet (₹{Math.round(walletBalance * 1.5)} off · 1.5x)
+                </p>
                 <input
                   type="checkbox"
                   checked={redeemWallet}
                   disabled={walletBalance <= 0}
                   onChange={(e) => setRedeemWallet(e.target.checked)}
-                  className="w-4 h-4 mt-1 accent-emerald-600"
+                  className="w-4 h-4 accent-emerald-600"
                 />
               </label>
 

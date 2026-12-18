@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {
-  FiShield,
   FiLock,
   FiCheckCircle,
   FiKey,
@@ -67,18 +66,11 @@ export default function StudentRelayDashboard() {
             {matchedZoneRelay.avatar}
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-extrabold tracking-tight text-[#1C1E26]">
-                {matchedZoneRelay.name}
-              </h1>
-              <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                <FiShield className="w-3 h-3" />
-                Verified
-              </span>
-            </div>
+            <h1 className="text-xl font-extrabold tracking-tight text-[#1C1E26]">
+              {matchedZoneRelay.name}
+            </h1>
             <p className="text-xs text-stone-500 mt-0.5">
-              {hostelProfile.zone === "boys" ? "Boys' Zone" : "Girls' Zone"} ·{" "}
-              {hostelProfile.nearbyHostels.join(", ")}
+              {hostelProfile.zone === "boys" ? "Boys' Zone" : "Girls' Zone"}
             </p>
           </div>
         </div>

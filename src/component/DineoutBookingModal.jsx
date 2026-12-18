@@ -62,7 +62,7 @@ export default function DineoutBookingModal() {
         <div className="bg-[#1C1E26] text-white px-6 py-5 flex items-start justify-between shrink-0">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-              Swiggy Dineout MCP · Squad Dinner Finder (1.5x Boost)
+              Swiggy Dineout · 1.5x Wallet
             </span>
             <h3 className="text-xl font-extrabold mt-0.5">{info.name}</h3>
             <p className="text-xs text-slate-300 mt-0.5">
@@ -161,7 +161,7 @@ export default function DineoutBookingModal() {
               {rankedVenues.length > 0 && (
                 <div>
                   <label className="text-xs font-bold text-[#1C1E26] block mb-2">
-                    Top Matches via Swiggy Dineout MCP (Stack Offer + 1.5x Wallet)
+                    Top Picks
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {rankedVenues.map((venue) => {
@@ -196,7 +196,7 @@ export default function DineoutBookingModal() {
               <div>
                 <label className="text-xs font-bold text-[#1C1E26] inline-flex items-center gap-1.5 mb-2">
                   <FiCalendar className="w-4 h-4 text-[#ff5200]" />
-                  Live Weekend Slots (Swiggy Dineout MCP)
+                  Select Slot
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {DINEOUT_SLOTS.map((slot) => (
@@ -216,17 +216,11 @@ export default function DineoutBookingModal() {
                 </div>
               </div>
 
-              {/* 1.5x Campus Wallet Redemption Card */}
-              <label className="flex items-start justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 cursor-pointer">
+              <label className="flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 cursor-pointer">
                 <div>
-                  <p className="text-xs font-extrabold text-emerald-900 inline-flex items-center gap-1.5">
-                    <FiTrendingUp className="w-4 h-4 text-emerald-700" />
-                    Redeem Campus Wallet at 1.5x Value
-                  </p>
-                  <p className="text-xs text-emerald-800 mt-1">
-                    Use <strong>₹{walletBalance}</strong> earned from Campus Relays → unlock{" "}
-                    <strong>₹{Math.round(walletBalance * 1.5)} OFF</strong> your restaurant bill
-                    (stacks with Dineout flat offers!).
+                  <p className="text-xs font-bold text-emerald-900 inline-flex items-center gap-1.5">
+                    <FiTrendingUp className="w-3.5 h-3.5 text-emerald-700" />
+                    Apply ₹{walletBalance} Wallet (₹{Math.round(walletBalance * 1.5)} off · 1.5x)
                   </p>
                 </div>
                 <input
@@ -234,7 +228,7 @@ export default function DineoutBookingModal() {
                   checked={redeemWallet}
                   disabled={walletBalance <= 0}
                   onChange={(e) => setRedeemWallet(e.target.checked)}
-                  className="w-4 h-4 mt-1 accent-emerald-600"
+                  className="w-4 h-4 accent-emerald-600"
                 />
               </label>
 
