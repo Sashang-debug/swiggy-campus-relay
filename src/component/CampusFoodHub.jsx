@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   FiStar,
   FiClock,
@@ -216,9 +217,10 @@ export default function CampusFoodHub() {
         </div>
       )}
 
-      {/* Restaurant Menu Modal */}
-      {activeRestaurant && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+      {/* Restaurant Menu Modal (Portaled to document.body for guaranteed full-viewport overlay) */}
+      {activeRestaurant &&
+        createPortal(
+          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-[#FAF8F5] w-full max-w-2xl rounded-3xl overflow-hidden shadow-[0_22.3px_17.9px_rgba(0,0,0,0.12),0_41.8px_33.4px_rgba(0,0,0,0.16)] max-h-[88vh] flex flex-col">
             <div className="bg-white px-6 py-5 border-b border-slate-200 flex items-start justify-between">
               <div>
@@ -334,12 +336,14 @@ export default function CampusFoodHub() {
               </div>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
 
-      {/* Slide-Over Campus Checkout Drawer — Clean Production Swiggy Layout */}
-      {isCartOpen && (
-        <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex justify-end">
+      {/* Slide-Over Campus Checkout Drawer — Clean Production Swiggy Layout (Portaled to document.body) */}
+      {isCartOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex justify-end">
           <div className="bg-white w-full max-w-[420px] h-full flex flex-col shadow-[0_24px_48px_rgba(0,0,0,0.2)]">
             {/* Drawer Header */}
             <div className="px-6 py-4 border-b border-stone-100 flex items-center justify-between shrink-0">
@@ -635,8 +639,9 @@ export default function CampusFoodHub() {
               </>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }
