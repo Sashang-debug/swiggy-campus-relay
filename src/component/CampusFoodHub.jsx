@@ -145,11 +145,11 @@ export default function CampusFoodHub() {
       )}
 
       {/* Campus Restaurant Grid */}
-      {restaurants.length === 0 ? (
-        <div className="bg-white rounded-2xl p-10 text-center text-slate-500 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06)]">
-          No restaurants matched &ldquo;{searchQuery}&rdquo;. Try searching Biryani, Pizza, or Rolls.
+      {restaurants.length === 0 && !aiResult ? (
+        <div className="bg-white rounded-2xl p-8 text-center text-sm text-stone-500 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06)]">
+          No restaurants matched &ldquo;{searchQuery}&rdquo;. Try Biryani, Pizza, Rolls, or Burgers.
         </div>
-      ) : (
+      ) : restaurants.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {restaurants.map((rest) => (
             <div
@@ -197,7 +197,7 @@ export default function CampusFoodHub() {
             </div>
           ))}
         </div>
-      )}
+      ) : null}
 
       {/* Restaurant Menu Modal (Portaled to document.body for guaranteed full-viewport overlay) */}
       {activeRestaurant &&

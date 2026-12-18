@@ -115,19 +115,45 @@ export async function mcpSearchRestaurants({ query = "", category = "" }, onTrac
     () => {
       const q = query.trim().toLowerCase();
       const cat = category.trim().toLowerCase();
-      return CAMPUS_RESTAURANTS.filter((r) => {
+
+      // Detect natural-language AI prompts and match by food/diet keywords
+      const foodKeywords = ["biryani", "wrap", "roll", "pizza", "burger", "coffee", "paneer", "chicken", "fries"];
+      const matchedKeywords = foodKeywords.filter((kw) => q.includes(kw));
+      const isNaturalLanguage =
+        q.split(/\s+/).length >= 3 ||
+        q.includes("under") ||
+        q.includes("coupon") ||
+        q.includes("relay") ||
+        q.includes("offer");
+
+      const results = CAMPUS_RESTAURANTS.filter((r) => {
         const matchesCat =
           !cat ||
           cat === "all" ||
           r.category.toLowerCase().includes(cat) ||
           r.cuisines.some((c) => c.toLowerCase().includes(cat));
-        const matchesQuery =
-          !q ||
-          r.name.toLowerCase().includes(q) ||
-          r.cuisines.some((c) => c.toLowerCase().includes(q)) ||
-          r.menu.some((m) => m.name.toLowerCase().includes(q));
-        return matchesCat && matchesQuery;
+        if (!matchesCat) return false;
+        if (!q) return true;
+
+        const haystack = [
+          r.name,
+          ...r.cuisines,
+          ...r.menu.map((m) => m.name),
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        if (matchedKeywords.length > 0) {
+          return matchedKeywords.some((kw) => haystack.includes(kw));
+        }
+        if (isNaturalLanguage) {
+          // Broad budget/diet query like "Veg meal under ₹200" -> show all matching restaurants
+          return true;
+        }
+        return haystack.includes(q);
       });
+
+      return results;
     },
     onTrace
   );
