@@ -9,7 +9,6 @@ import {
   FiTag,
   FiShoppingBag,
   FiCheckCircle,
-  FiAlertTriangle,
 } from "react-icons/fi";
 import { CAMPUS_RESTAURANTS, CAMPUS_COUPONS, INSTAMART_ADDONS } from "../data/campusData";
 import { useCampusRelay } from "../context/CampusRelayContext";
@@ -19,7 +18,6 @@ const CATEGORIES = ["All", "Biryani", "Rolls", "Pizzas", "Burgers"];
 export default function CampusFoodHub() {
   const {
     hostelProfile,
-    matchedZoneRelay,
     searchQuery,
     selectedCategory,
     setSelectedCategory,
@@ -56,7 +54,7 @@ export default function CampusFoodHub() {
   } = useCampusRelay();
 
   const [restaurants, setRestaurants] = useState(CAMPUS_RESTAURANTS);
-  const [couponMessage, setCouponMessage] = useState("");
+  const [showCoupons, setShowCoupons] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -79,7 +77,7 @@ export default function CampusFoodHub() {
 
   const handleApplyCoupon = async (code) => {
     const res = await applyCouponCode(code);
-    setCouponMessage(res.applied ? `Applied ${code}: ${res.summary}` : res.summary);
+    if (res.applied) setShowCoupons(false);
   };
 
   return (
@@ -339,24 +337,28 @@ export default function CampusFoodHub() {
         </div>
       )}
 
-      {/* Slide-Over Cart & Campus Relay Checkout Drawer */}
+      {/* Slide-Over Campus Checkout Drawer — Clean Production Swiggy Layout */}
       {isCartOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
-          <div className="bg-[#FAF8F5] w-full max-w-md h-full flex flex-col shadow-[0_41.8px_33.4px_rgba(0,0,0,0.2)]">
-            <div className="bg-white px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <FiShoppingBag className="w-5 h-5 text-[#ff5200]" />
-                <div>
-                  <h3 className="font-extrabold text-base text-[#1C1E26]">Campus Checkout</h3>
-                  <p className="text-xs text-slate-500">
-                    {hostelProfile.label} • {hostelProfile.zoneLabel}
+        <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex justify-end">
+          <div className="bg-white w-full max-w-[420px] h-full flex flex-col shadow-[0_24px_48px_rgba(0,0,0,0.2)]">
+            {/* Drawer Header */}
+            <div className="px-6 py-4 border-b border-stone-100 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <FiShoppingBag className="w-5 h-5 text-[#ff5200] shrink-0" />
+                <div className="min-w-0">
+                  <h3 className="font-extrabold text-base text-[#1C1E26] leading-tight">
+                    Checkout
+                  </h3>
+                  <p className="text-xs text-stone-500 truncate">
+                    {hostelProfile.label} ·{" "}
+                    {hostelProfile.zone === "boys" ? "Boys' Zone" : "Girls' Zone"}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCartOpen(false)}
-                className="p-2 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
+                className="p-2 rounded-full hover:bg-stone-100 text-stone-400 hover:text-[#1C1E26] cursor-pointer transition"
                 aria-label="Close cart"
               >
                 <FiX className="w-5 h-5" />
@@ -365,9 +367,9 @@ export default function CampusFoodHub() {
 
             {cart.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-                <p className="text-base font-bold text-[#1C1E26]">Your campus cart is empty</p>
-                <p className="text-xs text-slate-500 mt-1">
-                  Pick a late-night restaurant to test the 2-OTP Room-Door Relay flow.
+                <p className="text-base font-bold text-[#1C1E26]">Your cart is empty</p>
+                <p className="text-xs text-stone-500 mt-1">
+                  Add a dish from any late-night restaurant to get started.
                 </p>
                 <button
                   type="button"
@@ -375,44 +377,49 @@ export default function CampusFoodHub() {
                     setIsCartOpen(false);
                     openRestaurantMenu(CAMPUS_RESTAURANTS[0]);
                   }}
-                  className="mt-4 bg-[#ff5200] text-white text-xs font-bold px-5 py-2.5 rounded-xl cursor-pointer"
+                  className="mt-4 bg-[#ff5200] hover:bg-[#e54900] text-white text-xs font-bold px-5 py-2.5 rounded-xl cursor-pointer transition"
                 >
                   Browse Behrouz Biryani
                 </button>
               </div>
             ) : (
               <>
-                <div className="flex-1 overflow-y-auto p-5 space-y-4">
-                  {/* Cart Items */}
-                  <div className="bg-white rounded-2xl p-4 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.06),0px_0px_0px_1px_rgba(25,28,33,0.07)]">
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+                {/* Clean Divided Single-Surface Scroll Body (Zero Nested Card Clutter) */}
+                <div className="flex-1 overflow-y-auto divide-y divide-stone-100">
+                  {/* 1. Cart Items */}
+                  <div className="px-6 py-4">
+                    <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider mb-3">
                       {cart[0].restaurantName}
                     </p>
                     <div className="space-y-3">
                       {cart.map((item) => (
-                        <div key={item.id} className="flex items-center justify-between gap-2">
-                          <div className="flex-1">
-                            <p className="text-sm font-semibold text-[#1C1E26]">{item.name}</p>
-                            <p className="text-xs text-slate-500">₹{item.price} each</p>
+                        <div key={item.id} className="flex items-center justify-between gap-3">
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold text-[#1C1E26] truncate">
+                              {item.name}
+                            </p>
+                            <p className="text-xs text-stone-400">₹{item.price}</p>
                           </div>
-                          <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+                          <div className="flex items-center gap-2.5 bg-[#FAF8F5] border border-stone-200/80 rounded-lg px-2 py-1 shrink-0">
                             <button
                               type="button"
                               onClick={() => updateCartQty(item.id, -1)}
-                              className="text-slate-600 cursor-pointer"
+                              className="text-stone-500 hover:text-[#1C1E26] cursor-pointer"
                             >
-                              <FiMinus className="w-3.5 h-3.5" />
+                              <FiMinus className="w-3 h-3" />
                             </button>
-                            <span className="text-xs font-bold">{item.qty}</span>
+                            <span className="text-xs font-bold text-[#1C1E26] w-3 text-center">
+                              {item.qty}
+                            </span>
                             <button
                               type="button"
                               onClick={() => updateCartQty(item.id, 1)}
                               className="text-[#ff5200] cursor-pointer"
                             >
-                              <FiPlus className="w-3.5 h-3.5" />
+                              <FiPlus className="w-3 h-3" />
                             </button>
                           </div>
-                          <p className="text-sm font-bold text-[#1C1E26] w-14 text-right">
+                          <p className="text-sm font-bold text-[#1C1E26] w-12 text-right shrink-0">
                             ₹{item.price * item.qty}
                           </p>
                         </div>
@@ -420,27 +427,19 @@ export default function CampusFoodHub() {
                     </div>
                   </div>
 
-                  {/* HERO FEATURE: Room-Door Relay (+₹15) Toggle Card */}
-                  <div
-                    className={`rounded-2xl p-4 border-2 transition ${
-                      relayEnabled
-                        ? "bg-orange-50/80 border-[#ff5200]"
-                        : "bg-white border-slate-200"
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <div className="flex items-center gap-1.5 text-amber-700 text-[11px] font-bold">
-                          <FiAlertTriangle className="w-3.5 h-3.5" />
-                          Main Gate Only after 8 PM ({hostelProfile.walkMins} min walk)
+                  {/* 2. Room-Door Relay Toggle (Compact, Calm, Accurate) */}
+                  <div className={`px-6 py-4 transition ${relayEnabled ? "bg-[#FFF8F2]" : "bg-white"}`}>
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h4 className="font-extrabold text-sm text-[#1C1E26]">
+                            Room-Door Relay
+                          </h4>
+                          <span className="text-xs font-bold text-[#ff5200]">+₹15</span>
                         </div>
-                        <h4 className="font-extrabold text-base text-[#1C1E26] mt-1">
-                          Room-Door Relay (+₹15)
-                        </h4>
-                        <p className="text-xs text-slate-600 mt-0.5">
-                          College-ID verified student from{" "}
-                          <strong>{hostelProfile.zoneLabel}</strong> brings your sealed bag from
-                          Main Gate → <strong>{hostelProfile.room}</strong> via 2-OTP Chain.
+                        <p className="text-xs text-stone-500 mt-0.5 leading-snug">
+                          Skip the {hostelProfile.walkMins}m gate walk · 2-OTP handoff · Instant
+                          refund if unmatched in 3m
                         </p>
                       </div>
 
@@ -449,8 +448,8 @@ export default function CampusFoodHub() {
                         role="switch"
                         aria-checked={relayEnabled}
                         onClick={() => setRelayEnabled(!relayEnabled)}
-                        className={`w-12 h-7 rounded-full p-1 transition cursor-pointer shrink-0 ${
-                          relayEnabled ? "bg-[#ff5200]" : "bg-slate-300"
+                        className={`w-11 h-6 rounded-full p-0.5 transition cursor-pointer shrink-0 ${
+                          relayEnabled ? "bg-[#ff5200]" : "bg-stone-300"
                         }`}
                       >
                         <div
@@ -460,37 +459,19 @@ export default function CampusFoodHub() {
                         />
                       </button>
                     </div>
-
-                    {relayEnabled && (
-                      <div className="mt-3 pt-3 border-t border-orange-200/70 space-y-1.5 text-xs text-slate-700">
-                        <div className="flex items-center justify-between">
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
-                            <FiCheckCircle className="w-3.5 h-3.5" />
-                            Verified Relay Nearby: {matchedZoneRelay.name} ({matchedZoneRelay.rating}
-                            ★)
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-600">
-                          • <strong>Same-Gender Zone Lock:</strong> Strictly matched within{" "}
-                          {hostelProfile.zoneLabel}.
-                          <br />• <strong>3-Min Auto-Fallback:</strong> Instant ₹15 refund if no
-                          Relay accepts.
-                        </p>
-                      </div>
-                    )}
                   </div>
 
-                  {/* Swiggy Instamart MCP — 1-Click Same-Relay Add-on */}
-                  <div className="bg-white rounded-2xl p-4 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.06),0px_0px_0px_1px_rgba(25,28,33,0.07)]">
+                  {/* 3. Horizontal Quick Add-Ons (Instamart Same-Relay Strip) */}
+                  <div className="px-6 py-4">
                     <div className="flex items-center justify-between mb-2.5">
                       <span className="text-xs font-bold text-[#1C1E26]">
-                        Add Drink or Snack · Swiggy Instamart MCP
+                        Complete your meal
                       </span>
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full whitespace-nowrap">
-                        ₹0 Extra Relay Fee
+                      <span className="text-[11px] font-semibold text-emerald-700">
+                        ₹0 extra relay fee
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="flex gap-2.5 overflow-x-auto hide-scrollbar pb-1">
                       {INSTAMART_ADDONS.map((addon) => {
                         const added = cart.some((c) => c.id === addon.id);
                         return (
@@ -498,20 +479,24 @@ export default function CampusFoodHub() {
                             key={addon.id}
                             type="button"
                             onClick={() => addInstamartAddon(addon)}
-                            className={`text-left p-2.5 rounded-xl border transition cursor-pointer ${
+                            className={`w-36 shrink-0 text-left p-2.5 rounded-xl border transition cursor-pointer ${
                               added
-                                ? "bg-emerald-50 border-emerald-300"
+                                ? "bg-emerald-50/80 border-emerald-300"
                                 : "bg-[#FAF8F5] hover:bg-orange-50/60 border-stone-200/80"
                             }`}
                           >
-                            <p className="text-[11px] font-bold text-[#1C1E26] line-clamp-1">
+                            <p className="text-xs font-semibold text-[#1C1E26] truncate">
                               {addon.name}
                             </p>
-                            <div className="flex items-center justify-between mt-1">
+                            <div className="flex items-center justify-between mt-1.5">
                               <span className="text-xs font-extrabold text-[#1C1E26]">
                                 ₹{addon.price}
                               </span>
-                              <span className="text-[10px] font-bold text-[#ff5200]">
+                              <span
+                                className={`text-[11px] font-bold ${
+                                  added ? "text-emerald-700" : "text-[#ff5200]"
+                                }`}
+                              >
                                 {added ? "Added" : "+ Add"}
                               </span>
                             </div>
@@ -521,84 +506,89 @@ export default function CampusFoodHub() {
                     </div>
                   </div>
 
-                  {/* Swiggy Food MCP Coupons */}
-                  <div className="bg-white rounded-2xl p-4 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.06),0px_0px_0px_1px_rgba(25,28,33,0.07)]">
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="text-xs font-bold text-[#1C1E26] inline-flex items-center gap-1.5">
-                        <FiTag className="w-3.5 h-3.5 text-[#ff5200]" />
-                        Coupons via Swiggy Food MCP
-                      </span>
-                      {appliedCoupon && (
-                        <span className="text-[11px] font-bold text-emerald-700">
-                          {appliedCoupon.code} Applied (-₹{couponSavings})
-                        </span>
+                  {/* 4. Compact Offers & Campus Wallet Rows */}
+                  <div className="px-6 py-3.5 space-y-3">
+                    {/* Coupon Compact Row */}
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-xs">
+                          <FiTag className="w-3.5 h-3.5 text-[#ff5200]" />
+                          {appliedCoupon ? (
+                            <span className="font-bold text-emerald-700">
+                              {appliedCoupon.code} applied (-₹{couponSavings})
+                            </span>
+                          ) : (
+                            <span className="font-semibold text-[#1C1E26]">Apply student coupon</span>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setShowCoupons((s) => !s)}
+                          className="text-xs font-bold text-[#ff5200] hover:underline cursor-pointer"
+                        >
+                          {showCoupons ? "Hide" : appliedCoupon ? "Change" : "View Offers"}
+                        </button>
+                      </div>
+
+                      {showCoupons && (
+                        <div className="mt-2.5 space-y-2">
+                          {CAMPUS_COUPONS.map((c) => (
+                            <div
+                              key={c.code}
+                              className="flex items-center justify-between bg-[#FAF8F5] rounded-xl px-3 py-2 border border-stone-200/70"
+                            >
+                              <div>
+                                <p className="text-xs font-bold text-[#1C1E26]">{c.code}</p>
+                                <p className="text-[11px] text-stone-500">{c.title}</p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleApplyCoupon(c.code)}
+                                className="text-xs font-bold text-[#ff5200] hover:underline cursor-pointer"
+                              >
+                                {appliedCoupon?.code === c.code ? "Applied" : "Apply"}
+                              </button>
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </div>
-                    <div className="space-y-2">
-                      {CAMPUS_COUPONS.map((c) => (
-                        <div
-                          key={c.code}
-                          className="flex items-center justify-between bg-[#FAF8F5] rounded-xl px-3 py-2 border border-slate-200/70"
-                        >
-                          <div>
-                            <p className="text-xs font-extrabold text-[#1C1E26]">{c.code}</p>
-                            <p className="text-[11px] text-slate-500">{c.title}</p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleApplyCoupon(c.code)}
-                            className="text-xs font-bold text-[#ff5200] hover:underline cursor-pointer"
-                          >
-                            {appliedCoupon?.code === c.code ? "Applied" : "Apply"}
-                          </button>
+
+                    {/* Campus Wallet Compact Row */}
+                    {walletBalance > 0 && (
+                      <label className="flex items-center justify-between pt-2.5 border-t border-stone-100 cursor-pointer">
+                        <div>
+                          <p className="text-xs font-semibold text-[#1C1E26]">
+                            Use Campus Wallet (₹{walletBalance})
+                          </p>
+                          <p className="text-[11px] text-stone-400">
+                            1:1 here · Worth ₹{Math.round(walletBalance * 1.5)} on Dineout
+                          </p>
                         </div>
-                      ))}
-                    </div>
-                    {couponMessage && (
-                      <p className="text-[11px] text-emerald-700 font-semibold mt-2">
-                        {couponMessage}
-                      </p>
+                        <input
+                          type="checkbox"
+                          checked={useFoodWallet}
+                          onChange={(e) => setUseFoodWallet(e.target.checked)}
+                          className="w-4 h-4 accent-[#ff5200] cursor-pointer"
+                        />
+                      </label>
                     )}
                   </div>
 
-                  {/* Optional 1:1 Campus Wallet Redemption on Food */}
-                  {walletBalance > 0 && (
-                    <label className="flex items-center justify-between bg-white rounded-2xl p-4 cursor-pointer shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.06),0px_0px_0px_1px_rgba(25,28,33,0.07)]">
-                      <div>
-                        <p className="text-xs font-bold text-[#1C1E26]">
-                          Use Swiggy Campus Wallet (₹{walletBalance} avail.)
-                        </p>
-                        <p className="text-[11px] text-slate-500">
-                          1:1 on Food (₹{walletBalance}) • Tip: Worth{" "}
-                          <strong className="text-emerald-700">
-                            ₹{Math.round(walletBalance * 1.5)} (1.5x)
-                          </strong>{" "}
-                          on Dineout!
-                        </p>
-                      </div>
-                      <input
-                        type="checkbox"
-                        checked={useFoodWallet}
-                        onChange={(e) => setUseFoodWallet(e.target.checked)}
-                        className="w-4 h-4 accent-[#ff5200]"
-                      />
-                    </label>
-                  )}
-
-                  {/* Bill Breakdown */}
-                  <div className="bg-white rounded-2xl p-4 space-y-2 text-xs text-slate-600 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.06),0px_0px_0px_1px_rgba(25,28,33,0.07)]">
+                  {/* 5. Clean Bill Receipt */}
+                  <div className="px-6 py-4 space-y-1.5 text-xs text-stone-500">
                     <div className="flex justify-between">
-                      <span>Item Total</span>
+                      <span>Item total</span>
                       <span className="font-semibold text-[#1C1E26]">₹{cartSubtotal}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Delivery Fee (Main Gate)</span>
+                      <span>Delivery fee</span>
                       <span className="font-semibold text-[#1C1E26]">₹{deliveryFee}</span>
                     </div>
                     {relayEnabled && (
-                      <div className="flex justify-between text-[#ff5200] font-semibold">
-                        <span>Room-Door Relay ({hostelProfile.room})</span>
-                        <span>+₹{relayFee}</span>
+                      <div className="flex justify-between">
+                        <span>Room-Door Relay</span>
+                        <span className="font-semibold text-[#ff5200]">+₹{relayFee}</span>
                       </div>
                     )}
                     {couponSavings > 0 && (
@@ -609,25 +599,37 @@ export default function CampusFoodHub() {
                     )}
                     {foodWalletDiscount > 0 && (
                       <div className="flex justify-between text-emerald-700 font-semibold">
-                        <span>Campus Wallet (1:1 Food)</span>
+                        <span>Campus Wallet</span>
                         <span>-₹{foodWalletDiscount}</span>
                       </div>
                     )}
-                    <div className="pt-2 border-t border-slate-200 flex justify-between text-sm font-extrabold text-[#1C1E26]">
+                    <div className="pt-2.5 mt-1 border-t border-stone-100 flex justify-between text-sm font-extrabold text-[#1C1E26]">
                       <span>To Pay</span>
                       <span>₹{grandTotal}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Place Order CTA */}
-                <div className="bg-white p-5 border-t border-slate-200">
+                {/* Clean Sticky Footer CTA */}
+                <div className="px-6 py-4 border-t border-stone-100 bg-white flex items-center justify-between gap-4 shrink-0">
+                  <div>
+                    <p className="text-lg font-extrabold text-[#1C1E26] leading-none">
+                      ₹{grandTotal}
+                    </p>
+                    {couponSavings + foodWalletDiscount > 0 ? (
+                      <p className="text-[11px] font-semibold text-emerald-700 mt-1">
+                        Saving ₹{couponSavings + foodWalletDiscount}
+                      </p>
+                    ) : (
+                      <p className="text-[11px] text-stone-400 mt-1">Total payable</p>
+                    )}
+                  </div>
                   <button
                     type="button"
                     onClick={placeCampusOrder}
-                    className="w-full bg-[#ff5200] hover:bg-[#e54900] text-white font-extrabold text-sm py-3.5 rounded-2xl cursor-pointer transition shadow-[0px_4px_12px_rgba(255,82,0,0.3)]"
+                    className="flex-1 bg-[#ff5200] hover:bg-[#e54900] text-white font-bold text-sm py-3.5 px-6 rounded-xl cursor-pointer transition inline-flex items-center justify-center whitespace-nowrap shadow-[0px_4px_12px_rgba(255,82,0,0.28)]"
                   >
-                    Place Order • ₹{grandTotal}
+                    Place Order
                   </button>
                 </div>
               </>
