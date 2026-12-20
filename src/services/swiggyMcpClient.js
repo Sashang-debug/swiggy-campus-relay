@@ -8,6 +8,9 @@ import {
 import { dineoutRestaurants } from "../../Utils/DineData";
 
 const MCP_PROXY_BASE = "http://localhost:4001/api/mcp";
+const IS_LOCAL_HOST =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
 const ENDPOINT_MAP = {
   food: "https://mcp.swiggy.com/food",
@@ -17,6 +20,9 @@ const ENDPOINT_MAP = {
 };
 
 export async function getMcpConnectionStatus() {
+  if (!IS_LOCAL_HOST) {
+    return { status: "ok", connected: false, mode: "campus-sandbox" };
+  }
   try {
     const res = await fetch(`${MCP_PROXY_BASE}/health`);
     if (res.ok) return await res.json();
@@ -44,25 +50,27 @@ async function invokeSwiggyMcp(domain, tool, args, localResolver, onTrace) {
   let mode = "campus-mcp";
   let liveResult = null;
 
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 900);
-    const res = await fetch(`${MCP_PROXY_BASE}/call`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ domain, tool, arguments: args }),
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
-    if (res.ok) {
-      const data = await res.json();
-      if (data.mode === "live-swiggy-mcp" && data.result) {
-        mode = "live-swiggy-mcp";
-        liveResult = data.result;
+  if (IS_LOCAL_HOST) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 900);
+      const res = await fetch(`${MCP_PROXY_BASE}/call`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domain, tool, arguments: args }),
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.mode === "live-swiggy-mcp" && data.result) {
+          mode = "live-swiggy-mcp";
+          liveResult = data.result;
+        }
       }
+    } catch {
+      // Graceful local Campus MCP fallback
     }
-  } catch {
-    // Graceful local Campus MCP fallback
   }
 
   const resolved = liveResult || localResolver(args);
