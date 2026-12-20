@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { GrocerGridCard } from "../../utils/Grocery";
+import { GrocerGridCard } from "../../Utils/Grocery";
 import GroceryCard from "./GroceryCard";
 
 export default function Grocery() {
