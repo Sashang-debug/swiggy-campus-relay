@@ -187,3 +187,7 @@ Outputs the optimized production bundle into `dist/`.
 ## Competition & Confidentiality Notice
 
 Built for **Swiggy Food for Thought 2.0**. Please follow official competition guidelines regarding sharing or publicizing submission materials prior to approval from Swiggy.
+
+https://github.com/user-attachments/assets/f9092fd9-152d-42a3-99a3-7b44e205f178
+
+
