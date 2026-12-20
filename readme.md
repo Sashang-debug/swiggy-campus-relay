@@ -19,6 +19,8 @@
 
 ---
 
+https://github.com/user-attachments/assets/f9092fd9-152d-42a3-99a3-7b44e205f178
+
 ## The Problem vs. Swiggy Campus Relay
 
 After 8 PM on most Indian residential college campuses, delivery partners are restricted to the **Main Gate**. Students face a 15–20 minute late-night walk—causing cart abandonment—while Swiggy delivery riders lose 10–15 minutes per order waiting at the gate during peak dinner hours.
@@ -188,6 +190,6 @@ Outputs the optimized production bundle into `dist/`.
 
 Built for **Swiggy Food for Thought 2.0**. Please follow official competition guidelines regarding sharing or publicizing submission materials prior to approval from Swiggy.
 
-https://github.com/user-attachments/assets/f9092fd9-152d-42a3-99a3-7b44e205f178
+
 
 
